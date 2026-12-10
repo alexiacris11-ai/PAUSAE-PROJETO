@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Personagem | Pausaê</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- MENU LATERAL -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <img src="./img/logo.png" alt="Pausaê">
+    </div>
+
+
+    <div class="sidebar-title">
+        SEU ESPAÇO DE<br> EQUILÍBRIO
+    </div>
+
+    <nav class="menu">
+
+        <a href="http://127.0.0.1:5500/meu_painel/meuPainel.html" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            Meu painel
+        </a>
+
+        <a href="http://127.0.0.1:5500/novo_registro/novoRegistro.html" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M12 5v14"/>
+            </svg>
+            Novo registro
+        </a>
+
+        <a href="http://127.0.0.1:5500/historico/historico.html" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 2v4"/>
+                <path d="M16 2v4"/>
+                <rect width="18" height="18" x="3" y="4" rx="2"/>
+                <path d="M3 10h18"/>
+                <path d="M8 14h.01"/>
+                <path d="M12 14h.01"/>
+                <path d="M16 14h.01"/>
+                <path d="M8 18h.01"/>
+                <path d="M12 18h.01"/>
+                <path d="M16 18h.01"/>
+            </svg>
+            Histórico
+        </a>
+
+        <a href="http://127.0.0.1:5500/meuProgresso/meuProgresso.html" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20v-5"/>
+                <path d="M9 20v-7"/>
+                <path d="M14 20v-4"/>
+                <path d="M19 20v-9"/>
+                <path d="M3 12l5-4 4 3 7-6"/>
+            </svg>
+            Meu progresso
+        </a>
+
+        <a href="#" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                <path d="M4 22h16"/>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            Desafios
+            <span class="notification">7</span>
+        </a>
+
+        <a href="#" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M12 8v13"/>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+            </svg>
+            Recompensas
+        </a>
+
+        <a href="http://127.0.0.1:5501/merPersonagem/meuPersonagem.html" class="menu-item active">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Meu personagem
+        </a>
+
+        <a href="http://127.0.0.1:5500/aprenda/aprenda.html" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 7v14"/>
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+            Aprenda
+        </a>
+
+        <a href="#" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Meu perfil
+        </a>
+
+    </nav>
+
+    <div class="sidebar-message">
+        <span class="plant-icon">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 20h10"/>
+                <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+                <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+                <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+            </svg>
+        </span>
+        <h3>Pequenas pausas.<br>Grandes mudanças.</h3>
+        <p>Seu bem-estar começa com um momento para você.</p>
+    </div>
+
+    <div class="sidebar-bottom">
+        <a href="#" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 4h-7"/>
+                <path d="M10 4H3"/>
+                <path d="M21 12h-9"/>
+                <path d="M8 12H3"/>
+                <path d="M21 20h-5"/>
+                <path d="M12 20H3"/>
+                <path d="M14 2v4"/>
+                <path d="M8 10v4"/>
+                <path d="M16 18v4"/>
+            </svg>
+            Configurações
+        </a>
+
+        <a href="#" class="menu-item">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4"/>
+                <path d="M12 8h.01"/>
+            </svg>
+            Conheça o Pausaê
+        </a>
+    </div>
+
+    <div class="visitor">
+        <div class="visitor-avatar">J</div>
+        <div>
+            <strong>Visitante</strong>
+            <small>Entre no seu perfil</small>
+        </div>
+        <span>
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+            </svg>
+        </span>
+    </div>
+
+</aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <strong>Meu personagem</strong>
+                    <span></span>
+                    <p>Um passo de cada vez.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="demo-tag">✧ Modo demonstração</span>
+                    <button class="icon-button" aria-label="Notificações">♧</button>
+                    <div class="profile-circle">J</div>
+                </div>
+            </header>
+
+
+            <!-- ÁREA DA PÁGINA -->
+            <section class="page">
+
+                <div class="page-heading">
+                    <h2>Suas conquistas, do seu jeito.</h2>
+                    <p>
+                        Um personagem simples para acompanhar sua jornada.
+                        Experimente, combine e faça dele seu.
+                    </p>
+                </div>
+
+
+                <!-- AVISO DE DEMONSTRAÇÃO -->
+                <div class="demo-banner">
+                    <div class="demo-info">
+                        <span>ⓘ</span>
+                        Você está explorando dados de demonstração,
+                        não o uso real do seu celular.
+                    </div>
+
+                    <div class="demo-links">
+                        <a href="#" id="emptyPanel">Ver painel vazio</a>
+                        <a href="#" id="createAccount">Criar minha conta →</a>
+                    </div>
+                </div>
+
+
+                <!-- ÁREA DE PERSONALIZAÇÃO -->
+                <div class="customization">
+
+                    <!-- CARTÃO DO PERSONAGEM -->
+                    <section class="character-card">
+
+                        <div class="card-heading">
+                            <h3>Seu personagem</h3>
+
+                            <div class="coins">
+                                <svg class="coin-icon" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <circle cx="9" cy="9" r="6"/>
+                                    <path d="M18.1 10.4A6 6 0 1 1 10.4 18.1"/>
+                                    <path d="M7 6.5h2v5"/>
+                                </svg>
+                                <strong id="coinCount">10</strong> moedas
+                            </div>
+                        </div>
+
+                        <!-- O personagem em SVG é desenhado pelo JavaScript -->
+                        <div class="character-stage" id="characterStage"></div>
+
+                        <div class="character-description">
+                            <strong>Uma base simples. Muitas possibilidades.</strong>
+                            <p>
+                                Escolha uma categoria e experimente.
+                                Cada peça muda só a sua camada.
+                            </p>
+                        </div>
+
+                        <button class="choose-button" id="chooseItem" disabled>
+                            Escolha um item
+                        </button>
+
+                        <div class="character-footer">
+                            <p>
+                                Cada XP conquistado em desafios também rende
+                                1 moeda Pausaê. Comprar itens não gasta XP
+                                nem muda seu nível. Sem sorteios ou dinheiro real.
+                            </p>
+
+                            <a href="#" id="exploreChallenges">
+                                Explorar desafios <span>➜</span>
+                            </a>
+                        </div>
+
+                    </section>
+
+
+                    <!-- PAINEL DE PERSONALIZAÇÃO -->
+                    <section class="items-card">
+
+                        <div class="items-heading">
+                            <h3>Um pouquinho mais você.</h3>
+
+                            <button class="inventory-button" id="openInventory">
+                                Meu inventário
+                            </button>
+                        </div>
+
+
+                        <!-- CATEGORIAS -->
+                        <div class="categories" id="categories">
+
+                            <button class="category active" data-category="skin">
+                                Tom de pele
+                            </button>
+
+                            <button class="category" data-category="face">
+                                Rosto
+                            </button>
+
+                            <button class="category" data-category="eyes">
+                                Olhos
+                            </button>
+
+                            <button class="category" data-category="hair">
+                                Cabelos
+                            </button>
+
+                            <button class="category" data-category="shirt">
+                                Camisetas e moletons
+                            </button>
+
+                            <button class="category" data-category="jacket">
+                                Jaquetas
+                            </button>
+
+                            <button class="category" data-category="pants">
+                                Calças, shorts e saias
+                            </button>
+
+                            <button class="category" data-category="shoes">
+                                Calçados
+                            </button>
+
+                            <button class="category" data-category="hat">
+                                Bonés
+                            </button>
+
+                            <button class="category" data-category="glasses">
+                                Óculos
+                            </button>
+
+                            <button class="category" data-category="accessory">
+                                Acessórios
+                            </button>
+
+                        </div>
+
+
+                        <!-- ITENS DA CATEGORIA -->
+                        <div class="items-content">
+
+                            <h4 id="categoryTitle">Tom de pele</h4>
+
+                            <div class="items-grid" id="itemsGrid">
+                                <!-- Os itens são inseridos pelo JavaScript -->
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- BANNER INFERIOR -->
+                <a href="#" class="bottom-banner" id="learnBanner">
+                    <strong>
+                        Além das conquistas, novas possibilidades.
+                        Conheça o Aprenda.
+                    </strong>
+                    <span>➜</span>
+                </a>
+
+
+                <!-- RODAPÉ -->
+                <footer class="footer">
+                    <p>Feito para você se reconectar com a vida. ♡</p>
+
+                    <div>
+                        <a href="#">Privacidade</a>
+                        <a href="#">Termos de uso</a>
+                        <span>© 2026 Pausaê</span>
+                    </div>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MODAL DO INVENTÁRIO -->
+    <div class="modal-overlay" id="inventoryModal">
+
+        <div class="modal" role="dialog" aria-modal="true"
+            aria-labelledby="inventoryTitle">
+
+            <button class="close-modal" id="closeInventory"
+                aria-label="Fechar">×</button>
+
+            <h2 id="inventoryTitle">Meu inventário</h2>
+
+            <p>Confira os itens que você escolheu para seu personagem.</p>
+
+            <div id="inventoryList" class="inventory-list">
+                <p class="empty-inventory">
+                    Você ainda não escolheu nenhum item.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AVISO RÁPIDO -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

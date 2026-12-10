@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurações · Pausaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="configuracoes.css">
+</head>
+<body>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a3 3 0 0 0 4 2.8M16 6h4v2a3 3 0 0 1-4 2.8M12 14v4M8 21h8M10 18h4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2 0-4-1-4-3a2 2 0 0 1 4 0zm0 0c2 0 4-1 4-3a2 2 0 0 0-4 0z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.7 4 2.3 4 5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.5 12 20 12 20z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+</svg>
+
+<!-- Barra lateral -->
+<aside class="side" id="side" aria-label="Navegação principal">
+  <a class="logo" href="#" aria-label="Pausaê">
+    <svg viewBox="0 0 42 47" width="42" height="47" aria-hidden="true"><circle cx="21" cy="23" r="19" fill="#f0e9f8" stroke="#8164a8" stroke-width="2.5"/><rect x="13" y="9" width="16" height="28" rx="4" fill="#fff" stroke="#17213a" stroke-width="2.5"/><path d="M18 18v8M24 18v8" stroke="#8164a8" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span><b>Pausa<em>ê</em></b><small>MAIS VIDA. MENOS TELA.</small></span>
+  </a>
+  <p class="eyebrow">Seu espaço de equilíbrio</p>
+  <nav class="nav">
+    <a href="#" data-soon><svg class="i"><use href="#i-home"/></svg>Meu painel</a>
+    <a href="#" data-soon><svg class="i"><use href="#i-plus"/></svg>Novo registro</a>
+    <a href="#" data-soon><svg class="i"><use href="#i-cal"/></svg>Histórico</a>
+    <a href="#" data-soon><svg class="i"><use href="#i-chart"/></svg>Meu progresso</a>
+    <a href="#" data-soon><svg class="i"><use href="#i-trophy"/></svg>Desafios<span class="badge">7</span></a>
+    <a href="recompensas.html"><svg class="i"><use href="#i-gift"/></svg>Recompensas</a>
+    <a href="#" data-soon><svg class="i"><use href="#i-user"/></svg>Meu personagem</a>
+    <a href="#" data-soon><svg class="i"><use href="#i-book"/></svg>Aprenda</a>
+    <a href="index.html"><svg class="i"><use href="#i-users"/></svg>Comunidade</a>
+    <a href="perfil.html"><svg class="i"><use href="#i-user"/></svg>Meu perfil</a>
+  </nav>
+  <div class="side-foot">
+    <div class="promo">
+      <svg class="i xl"><use href="#i-sprout"/></svg>
+      <h2>Pequenas pausas.<br>Grandes mudanças.</h2>
+      <p>Seu bem-estar começa com um momento para você.</p>
+    </div>
+    <a class="nav-link active" href="configuracoes.html" aria-current="page"><svg class="i"><use href="#i-gear"/></svg>Configurações</a>
+    <a class="nav-link" href="#" data-soon><svg class="i"><use href="#i-info"/></svg>Conheça o Pausaê</a>
+    <div class="who">
+      <span class="avatar">J</span>
+      <span><b>Visitante</b><small>Entre no seu ritmo</small></span>
+      <svg class="i"><use href="#i-chev"/></svg>
+    </div>
+  </div>
+</aside>
+<div class="scrim" data-close></div>
+
+<div class="page">
+  <header class="top">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-controls="side" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    <strong>Configurações</strong>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="muted hide-sm">Um passo de cada vez.</span>
+    <div class="top-right">
+      <button class="icon-btn tint" id="themeBtn" aria-label="Alternar tema escuro" aria-pressed="false"><svg class="i"><use href="#i-moon"/></svg></button>
+      <span class="chip"><svg class="i sm"><use href="#i-sparkles"/></svg><span class="hide-sm">Modo demonstração</span></span>
+      <button class="icon-btn dot" aria-label="Notificações" data-soon><svg class="i"><use href="#i-bell"/></svg></button>
+      <span class="avatar">J</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="title">Cuidar dos seus dados também é cuidado.</h1>
+    <p class="sub">Você tem o controle da sua conta, preferências e privacidade.</p>
+
+    <div class="demo">
+      <p><svg class="i sm"><use href="#i-info"/></svg>Você está explorando dados de demonstração, não o uso real do seu celular.</p>
+      <div><a href="#" class="under" data-soon>Ver painel vazio</a><a href="#" class="strong" data-soon>Criar minha conta →</a></div>
+    </div>
+
+    <div class="settings">
+      <!-- Do seu jeito -->
+      <section class="scard">
+        <h2 class="big">Do seu jeito</h2>
+        <p class="desc lg">Acessibilidade e aparência em todas as páginas. Preferências salvas neste navegador.</p>
+        <div class="row2">
+          <div>
+            <label class="lab" for="themeSel">Tema</label>
+            <div class="sel">
+              <select id="themeSel"><option value="claro">Claro</option><option value="escuro">Escuro</option></select>
+              <svg class="i"><use href="#i-down"/></svg>
+            </div>
+          </div>
+          <fieldset>
+            <legend class="lab">Tamanho do texto</legend>
+            <div class="seg-row">
+              <label class="seg"><input type="radio" name="texto" value="padrao"><span>Padrão</span></label>
+              <label class="seg"><input type="radio" name="texto" value="grande"><span>Grande</span></label>
+              <label class="seg"><input type="radio" name="texto" value="muito"><span>Muito grande</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <label class="check"><input type="checkbox" id="motion">Reduzir movimentos</label>
+        <p class="desc lg">A preferência de redução de movimento do seu dispositivo também é respeitada.</p>
+      </section>
+
+      <!-- Dados pessoais -->
+      <section class="scard">
+        <h2><svg class="i sm"><use href="#i-user"/></svg>Dados pessoais</h2>
+        <p class="desc">Altere seu nome, e-mail e meta no seu perfil.</p>
+        <a class="go" href="perfil.html">Editar meu perfil →</a>
+      </section>
+
+      <!-- Senha -->
+      <section class="scard">
+        <h2>Uma senha só sua</h2>
+        <form id="pwForm" novalidate>
+          <div class="pf">
+            <label for="pwCur">Senha atual</label>
+            <input id="pwCur" type="password" autocomplete="current-password" aria-describedby="ePwCur">
+            <p class="err" id="ePwCur" role="alert"></p>
+          </div>
+          <div class="pw2">
+            <div class="pf">
+              <label for="pwNew">Nova senha</label>
+              <input id="pwNew" type="password" autocomplete="new-password" aria-describedby="ePwNew">
+              <p class="err" id="ePwNew" role="alert"></p>
+            </div>
+            <div class="pf">
+              <label for="pwConf">Confirmar nova senha</label>
+              <input id="pwConf" type="password" autocomplete="new-password" aria-describedby="ePwConf">
+              <p class="err" id="ePwConf" role="alert"></p>
+            </div>
+          </div>
+          <button class="btn ghost" type="submit">Alterar senha</button>
+        </form>
+      </section>
+
+      <!-- Lembretes -->
+      <section class="scard row">
+        <div>
+          <h2>Lembretes gentis</h2>
+          <p class="desc">Exibir um lembrete na central de notificações do Pausaê. Não enviamos push nem e-mails.</p>
+        </div>
+        <button class="switch" id="reminders" role="switch" aria-checked="false" aria-label="Ativar lembretes gentis"><i></i></button>
+      </section>
+
+      <!-- Privacidade -->
+      <section class="scard">
+        <h2><svg class="i sm"><use href="#i-shield"/></svg>Seus dados, suas escolhas</h2>
+        <p class="desc">Guardamos apenas os dados da sua conta e os registros que você informa. Não acessamos outros aplicativos e não vendemos suas informações.</p>
+        <div class="actions-row">
+          <button class="btn ghost" id="exportBtn"><svg class="i sm"><use href="#i-download"/></svg>Exportar meus dados</button>
+          <a href="#" data-soon>Política de privacidade</a>
+          <a href="#" data-soon>Termos de uso</a>
+        </div>
+      </section>
+
+      <!-- Encerrar conta -->
+      <section class="scard danger">
+        <h2>Encerrar minha conta</h2>
+        <p class="desc">Excluir sua conta remove permanentemente seu perfil, registros, desafios e personalizações.</p>
+        <button class="del" id="delBtn">Quero excluir minha conta</button>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p>Feito para você se reconectar com a vida. <svg class="i sm"><use href="#i-heart"/></svg></p>
+      <nav><a href="#" data-soon>Privacidade</a><a href="#" data-soon>Termos de uso</a><span>© 2026 Pausaê</span></nav>
+    </footer>
+  </main>
+</div>
+
+<dialog id="delDlg" aria-labelledby="delTitle">
+  <div class="dlg">
+    <h2 id="delTitle">Excluir sua conta?</h2>
+    <p>Na vida real, isso removeria seu perfil, registros, desafios e personalizações para sempre. Aqui é só uma demonstração: nada será excluído.</p>
+    <div class="dlg-actions">
+      <button class="btn solid" id="delCancel" autofocus>Manter minha conta</button>
+      <button class="btn warn" id="delOk">Excluir (demonstração)</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+<script src="configuracoes.js"></script>
+</body>
+</html>

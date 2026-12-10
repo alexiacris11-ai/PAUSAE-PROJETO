@@ -1,0 +1,177 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #050C1C;
+    --teal: #0FB297;
+    --purple: #9271D1;
+    --green-soft: #35AFA0;
+
+    --ink: #18233B;
+    --muted: #788097;
+    --line: #ECE7F1;
+
+    --surface: #FFFFFF;
+    --page: #F9F8FC;
+    --lavender: #F2ECF9;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background-color: var(--page);
+    color: var(--ink);
+}
+
+/* =========================================
+   2. TELA DE CADASTRO
+========================================= */
+
+.cabecalho {
+    width: 100%;
+    padding: 25px 40px;
+    display: flex;
+    text-decoration: none;
+}
+.nav-superior img{
+    justify-content: end;
+}
+
+.cabecalho img {
+    width: 120px;
+    height: auto;
+}
+
+.container-cadastro {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 80vh;
+    margin: 40px auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+
+    align-items: center;
+}
+
+/* Apresentação */
+
+.apresentacao {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.apresentacao h3 {
+    color: var(--purple);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.apresentacao h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    max-width: 450px;
+}
+
+.apresentacao p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+.apresentacao img {
+    width: 100%;
+    max-width: 450px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* Formulário */
+
+.formulario-container {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 5px 20px rgba(60, 40, 80, 0.05);
+}
+
+#cadastro {
+    width: 100%;
+}
+
+.titulo-cadastro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.titulo-cadastro img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.titulo-cadastro h2 {
+    font-size: 25px;
+    color: var(--ink);
+}
+
+#cadastro label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #514B60;
+}
+
+#cadastro input {
+    display: block;
+    width: 100%;
+    height: 43px;
+    padding: 10px;
+    margin-bottom: 20px;
+
+    border: 1px solid #E5DBEA;
+    border-radius: 9px;
+
+    font-size: 14px;
+    outline: none;
+}
+
+#cadastro input:focus {
+    border-color: var(--purple);
+}
+
+#cadastro button {
+    width: 100%;
+    padding: 14px;
+
+    background-color: var(--purple);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#cadastro button:hover {
+    background-color: #72508F;
+}
+
+
+

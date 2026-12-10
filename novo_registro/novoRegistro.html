@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pausaê – Novo registro</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+     <div class="logo">
+      <img src="./img/logo.png" alt="Pausaê">
+    </div>
+
+    <p class="nav-title">SEU ESPAÇO DE EQUILÍBRIO</p>
+    <ul class="nav">
+      <li><a href="http://127.0.0.1:5500/meu_painel/meuPainel.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Meu painel</a></li>
+      <li><a href="http://127.0.0.1:5500/novo_registro/novoRegistro.html" class="active" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo registro</a></li>
+      <li><a href="http://127.0.0.1:5500/historico/historico.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Histórico</a></li>
+      <li><a href="http://127.0.0.1:5500/meuProgresso/meuProgresso.html"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>Meu progresso</a></li>
+      <li><a href="#desafios"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Desafios<span class="badge">7</span></a></li>
+      <li><a href="#recompensas"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>Recompensas</a></li>
+      <li><a href="http://127.0.0.1:5501/merPersonagem/meuPersonagem.html#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu personagem</a></li>
+      <li><a href="http://127.0.0.1:5500/aprenda/aprenda.html"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Aprenda</a></li>
+      <li><a href="#perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu perfil</a></li>
+    </ul>
+    <div class="tip">
+      <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg>
+      <strong>Pequenas pausas. Grandes mudanças.</strong>
+      <small>Seu bem-estar começa com um momento para você.</small>
+    </div>
+    <div class="side-bottom">
+      <ul class="nav">
+        <li><a href="#config"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurações</a></li>
+        <li><a href="#sobre"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Conheça o Pausaê</a></li>
+      </ul>
+      <div class="user">
+        <span class="avatar">J</span>
+        <div><strong>Visitante</strong><br><small>Entre no seu ritmo</small></div>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <div>
+    <header class="topbar">
+      <span class="crumb">Novo registro</span>
+      <span class="sub">Um passo de cada vez.</span>
+      <span class="spacer"></span>
+      <span class="pill"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>Modo demonstração</span>
+      <button class="icon-btn" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button>
+      <span class="avatar" style="background:var(--soft)">J</span>
+    </header>
+
+    <main>
+      <h1>Um registro, mais consciência.</h1>
+      <p class="lead">Sem julgamentos. Entender seus hábitos é o primeiro passo.</p>
+
+      <div class="demo" role="status">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        Você está explorando dados de demonstração, não o uso real do seu celular.
+        <span class="links"><a href="#vazio">Ver painel vazio</a><a href="http://127.0.0.1:5500/cadastro/cadastro.html">Criar minha conta →</a></span>
+      </div>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="t-reg">
+          <h2 id="t-reg"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L17 4l3 3L8 19zM14 7l3 3"/></svg>Registrar tempo de uso</h2>
+          <form id="form" novalidate>
+            <div class="row">
+              <div class="field"><label for="app">Aplicativo</label>
+                <select id="app"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option><option>X (Twitter)</option><option>Netflix</option><option>Jogos</option><option>Outro</option></select></div>
+              <div class="field"><label for="cat">Categoria / finalidade</label>
+                <select id="cat"><option>Redes sociais</option><option>Entretenimento</option><option>Comunicação</option><option>Trabalho / estudo</option><option>Jogos</option><option>Outro</option></select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="h">Horas</label><input id="h" type="number" min="0" max="24" value="0" inputmode="numeric"></div>
+              <div class="field"><label for="m">Minutos</label><input id="m" type="number" min="0" max="59" value="30" inputmode="numeric"></div>
+            </div>
+            <div class="field"><label for="d">Data do uso</label><input id="d" type="date"></div>
+            <div class="field"><label for="obs">Uma observação? (opcional)</label><textarea id="obs" placeholder="O que você estava fazendo? Como se sentiu?"></textarea></div>
+            <div class="total"><span>Tempo deste registro</span><span id="total">30min</span></div>
+            <p class="err" id="err" role="alert"></p>
+            <div class="actions">
+              <button class="btn" type="submit"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12l5 5 9-10"/></svg>Salvar registro</button>
+              <button class="link" type="button" id="cancel">Cancelar</button>
+            </div>
+            <p class="priv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Origem: manual. Seus registros são privados.</p>
+          </form>
+        </section>
+
+        <div class="side-col">
+          <section class="card">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></div>
+            <h3>Já tem seus dados?</h3>
+            <p>Importe registros em CSV ou JSON. Confira os dados antes de confirmar; eles serão identificados como importados.</p>
+            <a class="dl" href="#" id="modelo"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Baixar modelo CSV</a>
+            <label class="drop" id="drop">
+              <svg viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+              <span id="fname">Selecionar arquivo CSV ou JSON</span>
+              <input type="file" id="file" accept=".csv,.json,application/json,text/csv">
+            </label>
+          </section>
+          <section class="card green">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></div>
+            <h3>E o monitoramento automático?</h3>
+            <p>Navegadores não podem consultar o Bem-estar Digital do Android ou o Tempo de Uso do iOS. Nenhuma integração automática está conectada. Consulte esses recursos no seu celular e registre ou importe os dados aqui.</p>
+            <small>A estrutura identifica a origem de cada registro e está preparada para futuros conectores autorizados. Não coletamos dados de outros aplicativos.</small>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <span>Feito para você se reconectar com a vida. ♡</span>
+        <nav><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><span>© 2026 Pausaê</span></nav>
+      </footer>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var h=$('h'),m=$('m'),d=$('d'),total=$('total'),err=$('err'),toast=$('toast');
+  var registros=[];
+
+  function hoje(){var t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+  d.value=hoje();
+
+  function mins(){return (parseInt(h.value,10)||0)*60+(parseInt(m.value,10)||0)}
+  function fmt(t){var a=Math.floor(t/60),b=t%60;return (a?a+'h':'')+(a&&b?' ':'')+(b||!a?b+'min':'')}
+  function atualiza(){total.textContent=fmt(mins())}
+  h.addEventListener('input',atualiza);m.addEventListener('input',atualiza);
+
+  function aviso(txt){toast.textContent=txt;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2600)}
+
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=mins(),ok=true;err.textContent='';
+    [h,m].forEach(function(x){x.removeAttribute('aria-invalid')});
+    if(t<=0){err.textContent='Informe pelo menos 1 minuto de uso.';h.setAttribute('aria-invalid','true');m.setAttribute('aria-invalid','true');ok=false}
+    else if(parseInt(m.value,10)>59||parseInt(h.value,10)>24||t>1440){err.textContent='O tempo total não pode passar de 24 horas.';ok=false}
+    if(!d.value||d.value>hoje()){err.textContent='Escolha uma data válida, até hoje.';ok=false}
+    if(!ok)return;
+    registros.push({app:$('app').value,categoria:$('cat').value,minutos:t,data:d.value,observacao:$('obs').value.trim(),origem:'manual'});
+    aviso('Registro salvo: '+fmt(t)+' em '+$('app').value+'.');
+    limpar();
+  });
+
+  function limpar(){h.value=0;m.value=30;d.value=hoje();$('obs').value='';err.textContent='';atualiza()}
+  $('cancel').addEventListener('click',limpar);
+
+  $('modelo').addEventListener('click',function(e){
+    e.preventDefault();
+    var csv='aplicativo,categoria,minutos,data,observacao\nInstagram,Redes sociais,30,2026-11-29,Exemplo\n';
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='modelo-pausae.csv';a.click();
+  });
+
+  var file=$('file'),drop=$('drop');
+  function lerArquivo(f){
+    if(!f)return;
+    if(!/\.(csv|json)$/i.test(f.name)){aviso('Use um arquivo CSV ou JSON.');return}
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var linhas;
+        if(/\.json$/i.test(f.name)){linhas=JSON.parse(r.result);if(!Array.isArray(linhas))throw 0}
+        else{var l=r.result.trim().split(/\r?\n/);var cab=l.shift().split(',');
+          linhas=l.map(function(x){var c=x.split(','),o={};cab.forEach(function(k,i){o[k.trim()]=c[i]});return o})}
+        linhas.forEach(function(x){x.origem='importado';registros.push(x)});
+        $('fname').textContent=f.name+' · '+linhas.length+' registros';
+        aviso(linhas.length+' registros importados.');
+      }catch(_){aviso('Não foi possível ler o arquivo. Confira o formato.')}
+    };
+    r.readAsText(f);
+  }
+  file.addEventListener('change',function(){lerArquivo(file.files[0])});
+  ['dragover','dragenter'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){lerArquivo(e.dataTransfer.files[0])});
+})();
+</script>
+</body>
+</html>

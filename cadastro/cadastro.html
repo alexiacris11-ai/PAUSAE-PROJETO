@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Cadastro - Pausaê</title>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <div class="logo">
+        <img src="./img/logo.png" alt="Pausaê">
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container-cadastro">
+
+        <!-- APRESENTAÇÃO DA PLATAFORMA -->
+        <section class="apresentacao">
+
+            <h3>MAIS VIDA. MENOS TELA.</h3>
+
+            <h1>
+                Seu próximo recomeço pode ser uma pausa.
+            </h1>
+
+            <p>
+                Uma relação mais leve com a tecnologia começa
+                com um pequeno passo. E você não precisa dar
+                esse passo sozinho.
+            </p>
+
+            <img
+                src="./img/Captura de tela 2026-11-13 205149.png"
+                alt="Mulher escrevendo em um caderno"
+            >
+
+        </section>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <section class="formulario-container">
+
+            <form id="cadastro">
+
+                <div class="titulo-cadastro">
+                    <img src="./img/coracaoForm.png" alt="">
+                    <h2>Cadastre-se</h2>
+                </div>
+
+                <label for="nomeComp">Nome completo:</label>
+                <input type="text" id="nomeComp"
+                    name="nomeComp" required>
+
+                <label for="email-cad">E-mail:</label>
+                <input type="email" id="email-cad"
+                    name="email-cad" required>
+
+                <label for="idade">Idade:</label>
+                <input type="number" id="idade"
+                    name="idade" required>
+
+                <label for="tell">Celular:</label>
+                <input type="tel" id="tell"
+                    name="tell" required>
+
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha"
+                    name="senha" maxlength="20" required>
+
+                <label for="confirme">Confirme a senha:</label>
+                <input type="password" id="confirme"
+                    name="confirme" maxlength="20" required>
+
+                <button type="submit">Criar conta</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

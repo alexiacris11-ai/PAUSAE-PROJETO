@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pausaê – Meu progresso</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- BARRA LATERAL -->
+  <aside class="sidebar">
+    <div class="logo">
+  <img src="./img/logo.png" alt="Pausaê">
+ </div>
+
+    <p class="nav-title">SEU ESPAÇO DE EQUILÍBRIO</p>
+    <ul class="nav">
+      <li><a href="http://127.0.0.1:5500/meu_painel/meuPainel.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Meu painel</a></li>
+      <li><a href="http://127.0.0.1:5500/novo_registro/novoRegistro.html" class="active" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo registro</a></li>
+      <li><a href="http://127.0.0.1:5500/historico/historico.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Histórico</a></li>
+      <li><a href="http://127.0.0.1:5500/meuProgresso/meuProgresso.html"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>Meu progresso</a></li>
+      <li><a href="#desafios"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Desafios<span class="badge">7</span></a></li>
+      <li><a href="#recompensas"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>Recompensas</a></li>
+      <li><a href="http://127.0.0.1:5501/merPersonagem/meuPersonagem.html#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu personagem</a></li>
+      <li><a href="http://127.0.0.1:5500/aprenda/aprenda.html"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Aprenda</a></li>
+      <li><a href="#perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu perfil</a></li>
+    </ul>
+    <div class="tip">
+      <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg>
+      <strong>Pequenas pausas. Grandes mudanças.</strong>
+      <small>Seu bem-estar começa com um momento para você.</small>
+    </div>
+    <div class="side-bottom">
+      <ul class="nav">
+        <li><a href="#config"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurações</a></li>
+        <li><a href="#sobre"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Conheça o Pausaê</a></li>
+      </ul>
+      <div class="user">
+        <span class="avatar">J</span>
+        <div><strong>Visitante</strong><br><small>Entre no seu ritmo</small></div>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <!-- TOPO -->
+    <header class="topbar">
+      <span class="crumb">Meu progresso</span>
+      <span class="sub">Um passo de cada vez.</span>
+      <span class="spacer"></span>
+      <span class="pill"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>Modo demonstração</span>
+      <button class="icon-btn" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button>
+      <span class="avatar">J</span>
+    </header>
+
+    <main>
+      <!-- CABEÇALHO -->
+      <div class="page-head">
+        <div>
+          <h1>Seu equilíbrio está florescendo.</h1>
+          <p class="lead">Progresso não é perfeição. É perceber, experimentar e continuar.</p>
+        </div>
+        <select id="comparacao" aria-label="Tipo de comparação">
+          <option value="semanal">Comparação semanal</option>
+          <option value="mensal">Comparação mensal</option>
+        </select>
+      </div>
+
+      <div class="demo" role="status">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        Você está explorando dados de demonstração, não o uso real do seu celular.
+        <span class="links"><a href="#vazio">Ver painel vazio</a><a href="http://127.0.0.1:5500/cadastro/cadastro.html">Criar minha conta →</a></span>
+      </div>
+
+      <!-- TEMPO PARA POSSIBILIDADES -->
+      <section class="possib">
+        <p class="eyebrow"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Tempo para possibilidades</p>
+        <h2>Seu tempo pode abrir novos caminhos.</h2>
+        <p class="text">Você registrou <span id="insta-mes">9h 10min</span> no Instagram neste mês. Nem todo tempo conectado precisa mudar. Você escolhe se quer reservar uma parte para aprender.</p>
+        <div class="possib-grid">
+          <div class="slider-box">
+            <label for="reserva">Quanto você gostaria de reservar por dia?</label>
+            <p class="valor" id="reserva-valor">30 min</p>
+            <input type="range" id="reserva" min="0" max="120" step="5" value="30" aria-describedby="estimativa">
+          </div>
+          <div class="estimativa" id="estimativa">
+            <p>Em um mês de 30 dias, aproximadamente</p>
+            <strong id="reserva-horas">15h</strong>
+            <small>para uma habilidade nova. É uma estimativa escolhida por você, não tempo recuperado medido.</small>
+          </div>
+        </div>
+        <button class="btn-green" type="button" id="aproveitar">Quero aproveitar esse tempo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </section>
+
+      <!-- FOTO + TEXTO -->
+      <section class="photo-card">
+        <!-- Troque este bloco por: <img class="photo" src="passeio.jpg" alt="Grupo de pessoas caminhando em uma trilha"> -->
+        <div class="photo" role="img" aria-label="Grupo de pessoas caminhando em uma trilha">
+          <svg viewBox="0 0 24 24"><path d="M12 21V9M12 9c-4 0-7-3-7-7 4 0 7 3 7 7zM12 13c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg>
+        </div>
+        <div class="photo-text">
+          <p class="eyebrow plain">Um passo de cada vez</p>
+          <h3>Você está evoluindo no seu ritmo.</h3>
+          <p class="text">Os números ajudam a perceber seus hábitos. Mas uma boa conversa, um passeio e seu descanso também fazem parte dessa história.</p>
+        </div>
+      </section>
+
+      <!-- AVISO -->
+      <section class="aviso">
+        <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg>
+        <div>
+          <strong>Consciência é o começo de uma mudança.</strong>
+          <p>Registre o período anterior para descobrir sua evolução. Dias sem registros não comprovam ausência de uso.</p>
+        </div>
+      </section>
+
+      <!-- INDICADORES -->
+      <section class="stats" aria-label="Resumo da semana">
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Média dos dias registrados</div>
+          <p class="big" id="st-media">3h 39min</p>
+          <p class="small">Últimos 7 dias, sem contar dias sem registros.</p>
+        </article>
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-green"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg></span>Abaixo da sua meta</div>
+          <p class="big" id="st-abaixo">25min</p>
+          <p class="small">Margem somada nos dias registrados da semana.</p>
+        </article>
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-peach"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span>Sequência atual</div>
+          <p class="big" id="st-seq">1 dia</p>
+          <p class="small">Dias consecutivos registrados dentro da meta.</p>
+        </article>
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Sua meta diária</div>
+          <p class="big" id="st-meta">3h</p>
+          <a class="small underline" href="#meta">Ajustar ao seu ritmo</a>
+        </article>
+      </section>
+
+      <!-- GRÁFICO DE BARRAS -->
+      <section class="card chart-card">
+        <h3>Mais consciência a cada dia</h3>
+        <p class="muted">Tempo de tela diário e sua meta atual.</p>
+        <div class="chart">
+          <div class="y-axis" id="eixo-y"></div>
+          <div class="plot">
+            <div class="goal" id="meta-linha"><span id="meta-rotulo">meta 3h</span></div>
+            <div class="bars" id="barras" role="img" aria-label="Gráfico de barras do tempo de tela por dia"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APLICATIVOS + VITÓRIAS -->
+      <section class="bottom">
+        <article class="card">
+          <h3>Seus aplicativos no período</h3>
+          <div class="donut-wrap">
+            <div class="donut" id="rosca" role="img" aria-label="Distribuição do tempo por aplicativo">
+              <div class="donut-center">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <strong id="rosca-total">25h 30min</strong><small>tempo total</small>
+              </div>
+            </div>
+            <ul class="donut-legend" id="rosca-legenda"></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Vitórias que merecem ser notadas</h3>
+          <ul class="wins">
+            <li>
+              <span class="win-ico"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg></span>
+              <div><strong>No seu ritmo</strong><p id="win-ritmo">1 dia registrado dentro da meta nesta semana.</p></div>
+            </li>
+            <li>
+              <span class="win-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2"/></svg></span>
+              <div><strong>Olhe para o todo</strong><p id="win-todo">25h 30min registrados nos últimos 30 dias. Mais registros ajudam a construir comparações.</p></div>
+            </li>
+            <li>
+              <span class="win-ico"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span>
+              <div><strong>Você é mais que seus números</strong><p>Use o tempo que sobra para estar com quem você gosta, descobrir algo novo ou simplesmente descansar.</p></div>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <footer>
+        <span>Feito para você se reconectar com a vida. ♡</span>
+        <nav><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><span>© 2026 Pausaê</span></nav>
+      </footer>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- DADOS (troque por sua API depois) ---------- */
+  var META_H = 3; // meta diária em horas
+
+  var periodos = {
+    semanal: { rotulos: ['seg','ter','qua','qui','sex','sáb','dom'], horas: [4.7,4.2,4.1,3.4,3.4,3.7,2.58], max: 6 },
+    mensal:  { rotulos: ['sem 1','sem 2','sem 3','sem 4'],           horas: [4.4,3.9,3.5,2.9],              max: 6 }
+  };
+
+  var apps = [
+    { nome: 'Instagram', min: 550, cor: '#b494dc' },
+    { nome: 'TikTok',    min: 410, cor: '#5fc1ad' },
+    { nome: 'YouTube',   min: 345, cor: '#f0ab96' },
+    { nome: 'WhatsApp',  min: 225, cor: '#9bb4e0' },
+    { nome: 'X',         min: 0,   cor: '#8e8a99' },
+    { nome: 'Facebook',  min: 0,   cor: '#5b7fd1' },
+    { nome: 'Outros',    min: 0,   cor: '#d8cfae' }
+  ];
+
+  var resumo = { mediaMin: 219, abaixoMin: 25, sequenciaDias: 1 };
+
+  /* ---------- UTILITÁRIOS ---------- */
+  function fmt(t) {
+    var h = Math.floor(t / 60), m = t % 60;
+    return (h ? h + 'h' : '') + (h && m ? ' ' : '') + (m || !h ? m + 'min' : '');
+  }
+  function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+  function aviso(txt) {
+    var t = $('toast'); t.textContent = txt; t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------- INDICADORES ---------- */
+  var total = apps.reduce(function (s, a) { return s + a.min; }, 0);
+  $('st-media').textContent  = fmt(resumo.mediaMin);
+  $('st-abaixo').textContent = fmt(resumo.abaixoMin);
+  $('st-seq').textContent    = plural(resumo.sequenciaDias, 'dia', 'dias');
+  $('st-meta').textContent   = META_H + 'h';
+  $('meta-rotulo').textContent = 'meta ' + META_H + 'h';
+  $('win-ritmo').textContent = plural(resumo.sequenciaDias, 'dia registrado', 'dias registrados') + ' dentro da meta nesta semana.';
+  $('win-todo').textContent  = fmt(total) + ' registrados nos últimos 30 dias. Mais registros ajudam a construir comparações.';
+  $('insta-mes').textContent = fmt(apps[0].min);
+
+  /* ---------- SLIDER DE RESERVA ---------- */
+  var slider = $('reserva');
+  function atualizaReserva() {
+    var v = parseInt(slider.value, 10);
+    $('reserva-valor').textContent = v + ' min';
+    $('reserva-horas').textContent = fmt(v * 30);
+    slider.style.setProperty('--pct', (v / slider.max * 100) + '%');
+  }
+  slider.addEventListener('input', atualizaReserva);
+  atualizaReserva();
+
+  $('aproveitar').addEventListener('click', function () {
+    aviso('Combinado: ' + slider.value + ' min por dia para algo novo.');
+  });
+
+  /* ---------- GRÁFICO DE BARRAS ---------- */
+  function desenharBarras(chave) {
+    var p = periodos[chave], passo = p.max / 4, eixo = [];
+    for (var i = 4; i >= 0; i--) {
+      var v = passo * i;
+      eixo.push('<span>' + (v % 1 ? v.toFixed(1) : v) + 'h</span>');
+    }
+    $('eixo-y').innerHTML = eixo.join('');
+    $('meta-linha').style.bottom = 'calc(26px + (100% - 26px) * ' + (META_H / p.max) + ')';
+    $('barras').innerHTML = p.horas.map(function (h, i) {
+      var ultimo = i === p.horas.length - 1;
+      return '<div class="col"><div class="bar-v' + (ultimo ? ' now' : '') + '" style="height:' + (h / p.max * 100) +
+             '%" title="' + p.rotulos[i] + ': ' + String(h).replace('.', ',') + 'h"></div><span>' + p.rotulos[i] + '</span></div>';
+    }).join('');
+  }
+  $('comparacao').addEventListener('change', function (e) { desenharBarras(e.target.value); });
+  desenharBarras('semanal');
+
+  /* ---------- ROSCA ---------- */
+  var acum = 0, partes = [];
+  apps.forEach(function (a) {
+    if (!a.min) return;
+    var ini = acum / total * 100; acum += a.min;
+    partes.push(a.cor + ' ' + ini + '% ' + (acum / total * 100) + '%');
+  });
+  $('rosca').style.background = 'conic-gradient(' + partes.join(',') + ')';
+  $('rosca-total').textContent = fmt(total);
+  $('rosca-legenda').innerHTML = apps.map(function (a) {
+    return '<li><i style="background:' + a.cor + '"></i><span>' + a.nome + '</span><b>' + fmt(a.min) + '</b></li>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

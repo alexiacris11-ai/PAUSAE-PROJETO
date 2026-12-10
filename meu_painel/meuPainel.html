@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pausaê – Meu painel</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- BARRA LATERAL -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="./img/logo.png" alt="Pausaê">
+    </div>
+
+    <p class="nav-title">SEU ESPAÇO DE EQUILÍBRIO</p>
+    <ul class="nav">
+      <li><a href="http://127.0.0.1:5500/meu_painel/meuPainel.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Meu painel</a></li>
+      <li><a href="http://127.0.0.1:5500/novo_registro/novoRegistro.html" class="active" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo registro</a></li>
+      <li><a href="http://127.0.0.1:5500/historico/historico.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Histórico</a></li>
+      <li><a href="http://127.0.0.1:5500/meuProgresso/meuProgresso.html"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>Meu progresso</a></li>
+      <li><a href="#desafios"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Desafios<span class="badge">7</span></a></li>
+      <li><a href="#recompensas"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>Recompensas</a></li>
+      <li><a href="http://127.0.0.1:5501/merPersonagem/meuPersonagem.html#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu personagem</a></li>
+      <li><a href="http://127.0.0.1:5500/aprenda/aprenda.html"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Aprenda</a></li>
+      <li><a href="#perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu perfil</a></li>
+    </ul>
+    <div class="tip">
+      <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg>
+      <strong>Pequenas pausas. Grandes mudanças.</strong>
+      <small>Seu bem-estar começa com um momento para você.</small>
+    </div>
+    <div class="side-bottom">
+      <ul class="nav">
+        <li><a href="#config"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurações</a></li>
+        <li><a href="#sobre"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Conheça o Pausaê</a></li>
+      </ul>
+      <div class="user">
+        <span class="avatar">J</span>
+        <div><strong>Visitante</strong><br><small>Entre no seu ritmo</small></div>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <!-- TOPO -->
+    <header class="topbar">
+      <span class="crumb">Meu painel</span>
+      <span class="sub">Um passo de cada vez.</span>
+      <span class="spacer"></span>
+      <span class="pill"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>Modo demonstração</span>
+      <button class="icon-btn" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button>
+      <span class="avatar">J</span>
+    </header>
+
+    <main>
+      <!-- CABEÇALHO -->
+      <div class="page-head">
+        <div>
+          <h1>Oi, Júlia! Vamos no seu ritmo?</h1>
+          <p class="lead">Cada pequena pausa é um passo para uma vida mais leve.</p>
+        </div>
+        <div class="head-actions">
+          <span class="date-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="hoje">29 de novembro</span></span>
+          <a class="btn" href="index.html"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo registro</a>
+        </div>
+      </div>
+
+      <div class="demo" role="status">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        Você está explorando dados de demonstração, não o uso real do seu celular.
+        <span class="links"><a href="#vazio">Ver painel vazio</a><a href="http://127.0.0.1:5500/cadastro/cadastro.html">Criar minha conta →</a></span>
+      </div>
+
+      <!-- DESTAQUE -->
+      <section class="hero">
+        <div class="hero-text">
+          <span class="tag"><svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/></svg>Mais presença, mais você</span>
+          <h2>Sua vida acontece<br>além da <em>tela.</em></h2>
+          <p>Um livro, uma conversa, um respiro. Que tal abrir um pouco de espaço para você?</p>
+          <a class="text-link" href="#pausa">Que tal uma pausa agora? <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <!-- Troque este bloco por: <img class="hero-img" src="sua-foto.jpg" alt="Descrição da foto"> -->
+        <div class="hero-img" role="img" aria-label="Ilustração de uma pessoa lendo ao lado da janela">
+          <svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>
+        </div>
+      </section>
+
+      <!-- INDICADORES -->
+      <section class="stats" aria-label="Resumo do dia">
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Tempo de tela hoje</div>
+          <p class="big" id="tempo-hoje">2h 35min</p>
+          <p class="note good"><svg viewBox="0 0 24 24"><path d="M17 7L7 17M7 11v6h6"/></svg>28% menos que ontem</p>
+        </article>
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Sua meta diária</div>
+          <p class="big">3h <small>/dia</small></p>
+          <div class="note split"><span id="meta-pct">86% da meta utilizada</span><span id="meta-livre">25min livres</span></div>
+          <div class="bar"><i id="meta-bar" class="fill-green"></i></div>
+        </article>
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-peach"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span>Desafios concluídos</div>
+          <p class="big">01 <small>conquistas</small></p>
+          <p class="note"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>Pequenas vitórias, grandes passos</p>
+        </article>
+        <article class="card stat">
+          <div class="stat-head"><span class="ico ico-purple"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>Seu equilíbrio vale XP</div>
+          <p class="big">10 <small>XP</small></p>
+          <div class="note split"><span>Nível 1 · Primeiros passos</span><span>90 XP para evoluir</span></div>
+          <div class="bar"><i class="fill-purple" style="width:10%"></i></div>
+        </article>
+      </section>
+
+      <!-- GRÁFICOS -->
+      <section class="charts">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Seu tempo, com mais consciência</h3>
+              <p class="muted">Um olhar para os seus últimos dias.</p>
+            </div>
+            <select id="periodo" aria-label="Período do gráfico">
+              <option value="7d">Últimos 7 dias</option>
+              <option value="4s">Últimas 4 semanas</option>
+            </select>
+          </div>
+          <div class="chart">
+            <div class="y-axis" id="eixo-y"></div>
+            <div class="plot">
+              <div class="goal" id="meta-linha"><span>meta 3h</span></div>
+              <div class="bars" id="barras" role="img" aria-label="Gráfico de barras do tempo de tela"></div>
+            </div>
+          </div>
+          <div class="chart-foot">
+            <span class="legend"><i class="dot"></i>Tempo de tela <i class="dash"></i>Sua meta diária</span>
+            <a class="text-link small" href="#progresso">Ver meu progresso <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Onde seu tempo vai</h3>
+              <p class="muted">Seu uso por aplicativo hoje.</p>
+            </div>
+            <span class="chip">Hoje</span>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut" id="rosca" role="img" aria-label="Distribuição do tempo por aplicativo">
+              <div class="donut-center"><strong id="rosca-total">2h 35min</strong><small>tempo total</small></div>
+            </div>
+            <ul class="donut-legend" id="rosca-legenda"></ul>
+          </div>
+          <p class="example"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Exemplo demonstrativo · registros manuais</p>
+        </article>
+      </section>
+
+      <!-- APPS -->
+      <div class="section-head">
+        <h3>Um olhar para cada app</h3>
+        <a class="text-link small" href="#apps">Ver todos os apps <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <section class="apps" id="apps" aria-label="Uso por aplicativo"></section>
+
+      <!-- PRÓXIMO PASSO / CONQUISTA -->
+      <section class="bottom">
+        <article class="card">
+          <div class="card-head">
+            <h3 class="with-ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Seu próximo pequeno passo</h3>
+            <a class="text-link small" href="#desafios">Ver desafios <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="step">
+            <span class="step-ico"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg></span>
+            <div class="step-body">
+              <strong>30 minutos para você</strong>
+              <p class="muted">Deixe as redes de lado e faça algo que te faz bem.</p>
+              <p class="step-meta"><span class="chip">+10 XP</span><small>Fácil · 30 min</small></p>
+            </div>
+            <button class="btn-outline" type="button" id="vamos">Vamos nessa <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+        <article class="card reward">
+          <h3 class="with-ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>Uma conquista te espera</h3>
+          <strong>Broto de equilíbrio</strong>
+          <p class="muted">10 XP para desbloquear uma nova versão do seu espaço.</p>
+          <a class="text-link small" href="#recompensas">Explorar recompensas <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <svg class="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>
+        </article>
+      </section>
+
+      <footer>
+        <span>Feito para você se reconectar com a vida. ♡</span>
+        <nav><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><span>© 2026 Pausaê</span></nav>
+      </footer>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- DADOS (troque por sua API depois) ---------- */
+  var META_MIN = 180; // meta diária em minutos
+
+  var apps = [
+    { nome: 'Instagram', min: 55, cor: '#b494dc', fundo: '#f6e6f0', icone: 'camera' },
+    { nome: 'TikTok',    min: 40, cor: '#5fc1ad', fundo: '#e9e8ef', icone: 'note' },
+    { nome: 'YouTube',   min: 35, cor: '#f0ab96', fundo: '#fbe8e3', icone: 'play' },
+    { nome: 'WhatsApp',  min: 25, cor: '#9bb4e0', fundo: '#e6f2ea', icone: 'chat' }
+  ];
+  var variacao = ['27% menos que ontem', '33% menos que ontem', '30% menos que ontem', '17% menos que ontem'];
+
+  var periodos = {
+    '7d': { rotulos: ['seg','ter','qua','qui','sex','sáb','dom'], horas: [4.7,4.2,4.1,3.4,3.4,3.7,2.58], meta: 3, max: 6 },
+    '4s': { rotulos: ['sem 1','sem 2','sem 3','sem 4'],           horas: [4.4,3.9,3.5,2.9],              meta: 3, max: 6 }
+  };
+
+  var icones = {
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    note:   '<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    play:   '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    chat:   '<path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/>'
+  };
+
+  /* ---------- UTILITÁRIOS ---------- */
+  function fmt(t) {
+    var h = Math.floor(t / 60), m = t % 60;
+    return (h ? h + 'h' : '') + (h && m ? ' ' : '') + (m || !h ? m + 'min' : '');
+  }
+  function aviso(txt) {
+    var t = $('toast'); t.textContent = txt; t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- DATA DE HOJE ---------- */
+  $('hoje').textContent = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+
+  /* ---------- INDICADORES ---------- */
+  var total = apps.reduce(function (s, a) { return s + a.min; }, 0);
+  var pct = Math.round(total / META_MIN * 100);
+  $('tempo-hoje').textContent = fmt(total);
+  $('meta-pct').textContent = pct + '% da meta utilizada';
+  $('meta-livre').textContent = fmt(Math.max(META_MIN - total, 0)) + ' livres';
+  $('meta-bar').style.width = Math.min(pct, 100) + '%';
+
+  /* ---------- GRÁFICO DE BARRAS ---------- */
+  function desenharBarras(chave) {
+    var p = periodos[chave], barras = $('barras'), eixo = $('eixo-y');
+    var passo = p.max / 4, rotulosY = [];
+    for (var i = 4; i >= 0; i--) {
+      var v = passo * i;
+      rotulosY.push('<span>' + (v % 1 ? v.toFixed(1) : v) + 'h</span>');
+    }
+    eixo.innerHTML = rotulosY.join('');
+    $('meta-linha').style.bottom = 'calc(26px + (100% - 26px) * ' + (p.meta / p.max) + ')';
+    barras.innerHTML = p.horas.map(function (h, i) {
+      var ultimo = i === p.horas.length - 1;
+      return '<div class="col"><div class="bar-v' + (ultimo ? ' now' : '') + '" style="height:' + (h / p.max * 100) +
+             '%" title="' + p.rotulos[i] + ': ' + h.toString().replace('.', ',') + 'h"></div><span>' + p.rotulos[i] + '</span></div>';
+    }).join('');
+  }
+  $('periodo').addEventListener('change', function (e) { desenharBarras(e.target.value); });
+  desenharBarras('7d');
+
+  /* ---------- ROSCA ---------- */
+  var acum = 0, partes = [];
+  apps.forEach(function (a) {
+    var ini = acum / total * 100; acum += a.min;
+    partes.push(a.cor + ' ' + ini + '% ' + (acum / total * 100) + '%');
+  });
+  $('rosca').style.background = 'conic-gradient(' + partes.join(',') + ')';
+  $('rosca-total').textContent = fmt(total);
+  $('rosca-legenda').innerHTML = apps.map(function (a) {
+    return '<li><i style="background:' + a.cor + '"></i><span>' + a.nome + '</span><b>' + Math.round(a.min / total * 100) + '%</b></li>';
+  }).join('');
+
+  /* ---------- CARTÕES DE APPS ---------- */
+  $('apps').innerHTML = apps.map(function (a, i) {
+    var p = Math.round(a.min / total * 100);
+    return '<article class="card app-card">' +
+      '<div class="app-top"><span class="app-ico" style="background:' + a.fundo + '"><svg viewBox="0 0 24 24">' + icones[a.icone] + '</svg></span>' +
+      '<span class="muted">' + p + '% do total</span></div>' +
+      '<div class="app-mid"><span>' + a.nome + '</span><strong>' + a.min + 'min</strong></div>' +
+      '<div class="bar"><i style="width:' + p + '%;background:' + a.cor + '"></i></div>' +
+      '<p class="note good"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>' + variacao[i] + '</p></article>';
+  }).join('');
+
+  /* ---------- AÇÕES ---------- */
+  $('vamos').addEventListener('click', function () {
+    aviso('Desafio aceito: 30 minutos para você. Aproveite a pausa!');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pausaê | Aprenda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+<!-- Biblioteca de ícones (usada com <svg><use href="#nome"/></svg>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+  <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="grad" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4l1.8 4.6L16.5 10l-4.7 1.4L10 16l-1.8-4.6L3.5 10l4.7-1.4z"/><path d="M18 3v4M16 5h4M18 15v4M16 17h4"/></symbol>
+</svg>
+
+<div class="container">
+
+  <!-- ===== MENU LATERAL ===== -->
+  <aside class="sidebar">
+
+    <div class="logo"><img src="./img/logo.png" alt="Pausaê"></div>
+
+    <p class="menu-titulo">SEU ESPAÇO DE<br>EQUILÍBRIO</p>
+
+    <nav class="menu">
+      <ul class="nav">
+        <li><a href="http://127.0.0.1:5500/meu_painel/meuPainel.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Meu painel</a></li>
+        <li><a href="http://127.0.0.1:5500/novo_registro/novoRegistro.html" class="active" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo registro</a></li>
+        <li><a href="http://127.0.0.1:5500/historico/historico.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Histórico</a></li>
+        <li><a href="http://127.0.0.1:5500/meuProgresso/meuProgresso.html"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>Meu progresso</a></li>
+        <li><a href="#desafios"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Desafios<span class="badge">7</span></a></li>
+        <li><a href="#recompensas"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>Recompensas</a></li>
+        <li><a href="#personagem"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu personagem</a></li>
+        <li><a href="http://127.0.0.1:5500/aprenda/aprenda.html"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Aprenda</a></li>
+        <li><a href="#perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu perfil</a></li>
+    </ul>
+    </nav>
+
+    <!-- CARTÃO DE INCENTIVO -->
+    <div class="sidebar-card">
+      <svg class="icone"><use href="#sprout"/></svg>
+      <h3>Pequenas pausas.<br>Grandes mudanças.</h3>
+      <p>Seu bem-estar começa com um momento para você.</p>
+    </div>
+
+    <!-- PARTE INFERIOR -->
+    <div class="sidebar-bottom">
+      <a href="#"><svg><use href="#sliders"/></svg><span>Configurações</span></a>
+      <a href="#"><svg><use href="#help"/></svg><span>Conheça o Pausaê</span></a>
+
+      <div class="usuario">
+        <div class="avatar">J</div>
+        <div class="usuario-info">
+          <strong>Visitante</strong>
+          <span>Entre no seu ritmo</span>
+        </div>
+        <svg class="usuario-seta"><use href="#arrow"/></svg>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="conteudo">
+
+    <header class="topbar">
+      <div class="topbar-titulo">
+        <strong>Aprenda</strong>
+        <span class="separador"></span>
+        <span>Um passo de cada vez.</span>
+      </div>
+      <div class="topbar-acoes">
+        <div class="modo-demo"><svg><use href="#sparkle"/></svg>Modo demonstração</div>
+        <button class="notificacao" aria-label="Notificações"><svg><use href="#bell"/></svg></button>
+        <div class="topbar-avatar">J</div>
+      </div>
+    </header>
+
+    <div class="conteudo-interno">
+
+      <!-- APRESENTAÇÃO -->
+      <section class="introducao">
+        <h2>Mais tempo para descobrir você.</h2>
+        <p>Aprenda algo novo. Abra caminhos. Um passo de cada vez, no seu ritmo.</p>
+      </section>
+
+      <!-- AVISO DE DEMONSTRAÇÃO -->
+      <section class="aviso">
+        <svg><use href="#info"/></svg>
+        <p>Você está explorando dados de demonstração, não o uso real do seu celular.</p>
+        <div class="aviso-acoes">
+          <a href="#">Ver painel vazio</a>
+          <a href="http://127.0.0.1:5500/cadastro/cadastro.html">Criar minha conta<svg class="seta-link"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+
+      <!-- PAINEL DE TEMPO -->
+      <section class="painel-tempo">
+        <div class="painel-etiqueta"><svg><use href="#book"/></svg>TEMPO PARA POSSIBILIDADES</div>
+        <h2>Seu tempo pode abrir novos caminhos.</h2>
+        <p class="painel-descricao">Você registrou 7h 30min no Instagram neste mês. Nem todo tempo conectado precisa mudar. Você escolhe se quer reservar uma parte para aprender.</p>
+
+        <div class="tempo-layout">
+          <div class="tempo-controle">
+            <label for="meta">Quanto você gostaria de reservar por dia?</label>
+            <h3 id="valor">30 min</h3>
+            <input class="slider" id="meta" type="range" min="0" max="120" step="15" value="30">
+          </div>
+
+          <div class="tempo-resultado">
+            <p>Em um mês de 30 dias, aproximadamente</p>
+            <h3 id="horas">15h</h3>
+            <small>para uma habilidade nova. É uma estimativa escolhida por você, não tempo recuperado medido.</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO -->
+      <section class="secao-aprendizado">
+
+        <div class="secao-cabecalho">
+          <div>
+            <div class="secao-etiqueta">APRENDER TAMBÉM É SE CUIDAR</div>
+            <h2>Encontre seu próximo começo.</h2>
+          </div>
+          <a href="#" class="minha-lista"><svg><use href="#book"/></svg>Minha lista · 0</a>
+        </div>
+
+        <div class="transparencia">
+          <strong>Transparência em primeiro lugar.</strong>
+          <p>Instituições recomendadas não são parceiras oficiais. Não há parceria confirmada nos exemplos iniciais. Os cartões “Demonstrativo” ilustram possibilidades, não ofertas reais: títulos e durações são exemplos; preço, disponibilidade e certificados não foram confirmados. Nesses cartões, o link abre o catálogo oficial da instituição.</p>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filtros">
+          <div class="filtro-tempo">
+            <label for="duracao">Quero reservar por dia</label>
+            <select id="duracao">
+              <option value="15">15 minutos · 7h30/mês</option>
+              <option value="30" selected>30 minutos · 15h/mês</option>
+              <option value="45">45 minutos · 22h30/mês</option>
+              <option value="60">1 hora · 30h/mês</option>
+              <option value="90">1h30 · 45h/mês</option>
+              <option value="120">2 horas · 60h/mês</option>
+            </select>
+          </div>
+          <label class="filtro-checkbox">
+            <input type="checkbox">
+            <span id="cabem">Só durações que cabem em 15h/mês</span>
+          </label>
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div class="categorias">
+          <button class="categoria ativa" data-cat="todas">Todas</button>
+          <button class="categoria" data-cat="Tecnologia e programação">Tecnologia e programação</button>
+          <button class="categoria" data-cat="Idiomas">Idiomas</button>
+          <button class="categoria" data-cat="Marketing e comunicação">Marketing e comunicação</button>
+          <button class="categoria" data-cat="Administração">Administração</button>
+          <button class="categoria" data-cat="Empreendedorismo">Empreendedorismo</button>
+          <button class="categoria" data-cat="Design e criatividade">Design e criatividade</button>
+          <button class="categoria" data-cat="Desenvolvimento pessoal">Desenvolvimento pessoal</button>
+        </div>
+
+        <!-- CARDS DE CURSOS -->
+        <div class="cursos">
+
+          <article class="curso-card" data-cat="Tecnologia e programação">
+            <div class="curso-topo">
+              <div class="curso-topo-superior">
+                <svg class="curso-icone"><use href="#grad"/></svg>
+                <span class="curso-status">Curso recomendado</span>
+              </div>
+              <h3>Fundação Bradesco — Escola Virtual</h3>
+            </div>
+            <div class="curso-info">
+              <p class="curso-categoria">Tecnologia e programação</p>
+              <h4>Linguagem de Programação Python - Básico</h4>
+              <p class="curso-descricao">Introdução à lógica e à criação de programas básicos em Python. Informações consultadas na página oficial em 19/11/2026; confira requisitos e condições atuais na instituição.</p>
+              <div class="curso-detalhes">
+                <p><svg><use href="#clock"/></svg>18h · On-line</p>
+                <p>Gratuito · informado pela instituição</p>
+              </div>
+              <p class="curso-observacao">Você pode dividir o aprendizado em etapas.</p>
+              <div class="curso-botoes">
+                <a class="botao" href="https://www.ev.org.br" target="_blank" rel="noopener">Acessar curso oficial<svg><use href="#ext"/></svg></a>
+                <button class="botao botao-principal"><svg><use href="#book"/></svg>Salvar e definir meta</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="curso-card" data-cat="Marketing e comunicação">
+            <div class="curso-topo">
+              <div class="curso-topo-superior">
+                <svg class="curso-icone"><use href="#grad"/></svg>
+                <span class="curso-status">Demonstrativo</span>
+              </div>
+              <h3>Sebrae</h3>
+            </div>
+            <div class="curso-info">
+              <p class="curso-categoria">Marketing e comunicação</p>
+              <h4>Exemplo: comunicação para pequenos negócios</h4>
+              <p class="curso-descricao">Tema demonstrativo para explorar possibilidades de aprendizagem. Não corresponde a um curso confirmado desta instituição. Consulte o catálogo oficial para encontrar ofertas reais.</p>
+              <div class="curso-detalhes">
+                <p><svg><use href="#clock"/></svg>8h · duração ilustrativa · On-line · exemplo</p>
+                <p>Custo e disponibilidade não confirmados</p>
+              </div>
+              <p class="curso-observacao">Exemplo compatível com o tempo escolhido</p>
+              <div class="curso-botoes">
+                <a class="botao" href="https://www.sebrae.com.br" target="_blank" rel="noopener">Ver catálogo oficial<svg><use href="#ext"/></svg></a>
+                <button class="botao botao-principal"><svg><use href="#book"/></svg>Salvar e definir meta</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="curso-card" data-cat="Administração">
+            <div class="curso-topo">
+              <div class="curso-topo-superior">
+                <svg class="curso-icone"><use href="#grad"/></svg>
+                <span class="curso-status">Demonstrativo</span>
+              </div>
+              <h3>Fundação Getulio Vargas</h3>
+            </div>
+            <div class="curso-info">
+              <p class="curso-categoria">Administração</p>
+              <h4>Exemplo: fundamentos de gestão</h4>
+              <p class="curso-descricao">Tema demonstrativo para explorar possibilidades de aprendizagem. Não corresponde a um curso confirmado desta instituição. Consulte o catálogo oficial para encontrar ofertas reais.</p>
+              <div class="curso-detalhes">
+                <p><svg><use href="#clock"/></svg>10h · duração ilustrativa · On-line · exemplo</p>
+                <p>Custo e disponibilidade não confirmados</p>
+              </div>
+              <p class="curso-observacao">Exemplo compatível com o tempo escolhido</p>
+              <div class="curso-botoes">
+                <a class="botao" href="https://www.fgv.br" target="_blank" rel="noopener">Ver catálogo oficial<svg><use href="#ext"/></svg></a>
+                <button class="botao botao-principal"><svg><use href="#book"/></svg>Salvar e definir meta</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="curso-card" data-cat="Empreendedorismo">
+            <div class="curso-topo">
+              <div class="curso-topo-superior">
+                <svg class="curso-icone"><use href="#grad"/></svg>
+                <span class="curso-status">Demonstrativo</span>
+              </div>
+              <h3>Sebrae</h3>
+            </div>
+            <div class="curso-info">
+              <p class="curso-categoria">Empreendedorismo</p>
+              <h4>Exemplo: minha primeira ideia de negócio</h4>
+              <p class="curso-descricao">Tema demonstrativo para explorar possibilidades de aprendizagem. Não corresponde a um curso confirmado desta instituição. Consulte o catálogo oficial para encontrar ofertas reais.</p>
+              <div class="curso-detalhes">
+                <p><svg><use href="#clock"/></svg>6h · duração ilustrativa · On-line · exemplo</p>
+                <p>Custo e disponibilidade não confirmados</p>
+              </div>
+              <p class="curso-observacao">Exemplo compatível com o tempo escolhido</p>
+              <div class="curso-botoes">
+                <a class="botao" href="https://www.sebrae.com.br" target="_blank" rel="noopener">Ver catálogo oficial<svg><use href="#ext"/></svg></a>
+                <button class="botao botao-principal"><svg><use href="#book"/></svg>Salvar e definir meta</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="curso-card" data-cat="Desenvolvimento pessoal">
+            <div class="curso-topo">
+              <div class="curso-topo-superior">
+                <svg class="curso-icone"><use href="#grad"/></svg>
+                <span class="curso-status">Demonstrativo</span>
+              </div>
+              <h3>SENAI</h3>
+            </div>
+            <div class="curso-info">
+              <p class="curso-categoria">Desenvolvimento pessoal</p>
+              <h4>Exemplo: organização da rotina de aprendizagem</h4>
+              <p class="curso-descricao">Tema demonstrativo para explorar possibilidades de aprendizagem. Não corresponde a um curso confirmado desta instituição. Consulte o catálogo oficial para encontrar ofertas reais.</p>
+              <div class="curso-detalhes">
+                <p><svg><use href="#clock"/></svg>4h · duração ilustrativa · On-line · exemplo</p>
+                <p>Custo e disponibilidade não confirmados</p>
+              </div>
+              <p class="curso-observacao">Exemplo compatível com o tempo escolhido</p>
+              <div class="curso-botoes">
+                <a class="botao" href="https://www.senai.br" target="_blank" rel="noopener">Ver catálogo oficial<svg><use href="#ext"/></svg></a>
+                <button class="botao botao-principal"><svg><use href="#book"/></svg>Salvar e definir meta</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- LISTA DE METAS -->
+        <section class="secao-metas">
+          <h2>Pequenos passos. Novos horizontes.</h2>
+          <p>Sua lista e suas metas ficam na sua conta. A evolução é autodeclarada e não comprova presença, conclusão ou certificado.</p>
+          <div class="lista-vazia">
+            <svg class="icone"><use href="#spark"/></svg>
+            <p>Sua lista ainda está em branco. Escolha algo que desperte sua curiosidade.</p>
+          </div>
+        </section>
+
+      </section>
+
+      <!-- RODAPÉ -->
+      <footer>
+        <p>Feito para você se reconectar com a vida. <svg><use href="#heart"/></svg></p>
+        <div class="footer-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de uso</a>
+          <span>© 2026 Pausaê</span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+  var meta = document.getElementById('meta'), valor = document.getElementById('valor'),
+      horas = document.getElementById('horas'), duracao = document.getElementById('duracao'),
+      cabem = document.getElementById('cabem');
+
+  // 30 min por dia = 15h por mês (minutos ÷ 2)
+  function fmt(m){
+    var h = Math.floor(m / 2), r = (m % 2) * 30;
+    return r ? h + 'h' + r : h + 'h';
+  }
+
+  function atualiza(m){
+    valor.textContent = m + ' min';
+    horas.textContent = fmt(m);
+    cabem.textContent = 'Só durações que cabem em ' + fmt(m) + '/mês';
+    meta.style.setProperty('--p', (m / 120 * 100) + '%');
+    if (duracao.querySelector('option[value="' + m + '"]')) duracao.value = m;
+  }
+  meta.addEventListener('input', function(){ atualiza(+meta.value); });
+  duracao.addEventListener('change', function(){ meta.value = duracao.value; atualiza(+duracao.value); });
+  atualiza(+meta.value);
+
+  // Filtro por categoria
+  document.querySelectorAll('.categoria').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelector('.categoria.ativa').classList.remove('ativa');
+      b.classList.add('ativa');
+      document.querySelectorAll('.curso-card').forEach(function(c){
+        c.hidden = b.dataset.cat !== 'todas' && c.dataset.cat !== b.dataset.cat;
+      });
+    });
+  });
+</script>
+</body>
+</html>
