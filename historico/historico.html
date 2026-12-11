@@ -1,578 +1,240 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Histórico | Pausaê</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histórico | Pausaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<script>
+  /* Aplica o tema salvo antes de a página aparecer (evita piscar) */
+  try {
+    var t = localStorage.getItem('pausae-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="../logo.css">
+<link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
+
+<!-- ===== Biblioteca de ícones (usada com <svg class="i"><use href="#i-nome"/></svg>) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-caldays" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/><path d="M9.3 8.8c.2 2 2 4 4.4 4.9l1-1.1-1.6-.9-.6.6a4 4 0 0 1-1.7-1.7l.6-.6-.9-1.6z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7M15 9l-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9M9 15l3 3-3 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+</svg>
 
 <div class="app-shell">
 
-    <!-- MENU LATERAL -->
-    <aside class="sidebar">
+  <!-- ===== MENU LATERAL ===== -->
+  <aside class="sidebar" id="menu" aria-label="Menu principal">
 
-            <div class="logo">
-  <img src="./img/logo.png" alt="Pausaê">
-</div>
-        </a>
+    <a class="pausae-logo" href="../meu_painel/meuPainel.html" aria-label="Pausaê · Mais vida. Menos tela. Ir para Meu painel">
+      <svg class="pausae-logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="pausaeArc" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="40" y2="0">
+            <stop offset="0" stop-color="#9271d1"/>
+            <stop offset="1" stop-color="#2fb09b"/>
+          </linearGradient>
+        </defs>
+        <path d="M11.1 37.3A20 20 0 1 1 36.9 37.3" fill="none" stroke="url(#pausaeArc)" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="13.5" y="10" width="21" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M20.5 14.6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M21.3 24v8M26.7 24v8" stroke="#9271d1" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="pausae-logo__text">
+        <span class="pausae-logo__name">Pausa<span>ê</span></span>
+        <span class="pausae-logo__tag">MAIS VIDA. MENOS TELA.</span>
+      </span>
+    </a>
 
-        <p class="side-label">SEU ESPAÇO DE<br>EQUILÍBRIO</p>
+    <p class="side-label">SEU ESPAÇO DE<br>EQUILÍBRIO</p>
 
-        <nav class="side-nav side-main">
-        <a href="http://127.0.0.1:5500/meu_painel/meuPainel.html">
-            <svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            Meu painel
-        </a>
-
-        <a href="http://127.0.0.1:5500/novo_registro/novoRegistro.html">
-            <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            Novo registro
-        </a>
-
-        <a href="http://127.0.0.1:5500/historico/historico.html" class="active" aria-current="page">
-            <svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
-            Histórico
-        </a>
-
-        <a href="http://127.0.0.1:5500/meuProgresso/meuProgresso.html">
-            <svg viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>
-            Meu progresso
-        </a>
-
-        <a href="#desafios">
-            <svg viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>
-            Desafios
-            <span class="nav-count">7</span>
-        </a>
-
-        <a href="#recompensas">
-            <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
-            Recompensas
-        </a>
-
-        <a href="http://127.0.0.1:5501/merPersonagem/meuPersonagem.html">
-            <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Meu personagem
-        </a>
-
-        <a href="http://127.0.0.1:5500/aprenda/aprenda.html">
-            <svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-            Aprenda
-        </a>
-
-        <a href="#">
-            <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Meu perfil
-        </a>
+    <nav class="side-nav side-main">
+      <a href="../meu_painel/meuPainel.html"><svg class="i"><use href="#i-home"/></svg>Meu painel</a>
+      <a href="../novo_registro/novoRegistro.html"><svg class="i"><use href="#i-plus"/></svg>Novo registro</a>
+      <a href="./historico.html" class="active" aria-current="page"><svg class="i"><use href="#i-cal"/></svg>Histórico</a>
+      <a href="../meuProgresso/meuProgresso.html"><svg class="i"><use href="#i-chart"/></svg>Meu progresso</a>
+      <a href="#" data-soon><svg class="i"><use href="#i-trophy"/></svg>Desafios<span class="nav-count">7</span></a>
+      <a href="#" data-soon><svg class="i"><use href="#i-gift"/></svg>Recompensas</a>
+      <a href="../merPersonagem/meuPersonagem.html"><svg class="i"><use href="#i-user"/></svg>Meu personagem</a>
+      <a href="../aprenda/aprenda.html"><svg class="i"><use href="#i-book"/></svg>Aprenda</a>
+      <a href="#" data-soon><svg class="i"><use href="#i-users"/></svg>Comunidade</a>
+      <a href="#" data-soon><svg class="i"><use href="#i-user"/></svg>Meu perfil</a>
     </nav>
-        <div class="pause-card">
-            <i data-lucide="sprout"></i>
 
-            <strong>
-                Pequenas pausas.<br>
-                Grandes mudanças.
-            </strong>
+    <div class="pause-card">
+      <svg class="i"><use href="#i-sprout"/></svg>
+      <strong>Pequenas pausas.<br>Grandes mudanças.</strong>
+      <p>Seu bem-estar começa com um momento para você.</p>
+    </div>
 
-            <p>
-                Seu bem-estar começa com um momento para você.
-            </p>
+    <nav class="side-nav side-bottom">
+      <a href="#" data-soon><svg class="i"><use href="#i-sliders"/></svg><span>Configurações</span></a>
+      <a href="#" data-soon><svg class="i"><use href="#i-help"/></svg><span>Conheça o Pausaê</span></a>
+    </nav>
+
+    <div class="visitor">
+      <span class="avatar">J</span>
+      <span><strong>Visitante</strong><small>Entre no seu ritmo</small></span>
+      <svg class="i"><use href="#i-arrow"/></svg>
+    </div>
+
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+
+  <!-- ===== ÁREA PRINCIPAL ===== -->
+  <div class="main-area">
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+      <div class="breadcrumb">
+        <button class="icon-button menu-button" id="menuBtn" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+        <strong>Histórico</strong>
+        <span></span>
+        <p>Um passo de cada vez.</p>
+      </div>
+
+      <div class="top-actions">
+        <button class="theme-button" id="themeBtn" type="button" aria-label="Alternar tema escuro" aria-pressed="false"><svg class="i"><use href="#i-moon"/></svg></button>
+        <span class="demo-pill"><svg class="i"><use href="#i-sparkle"/></svg><span>Modo demonstração</span></span>
+        <button class="icon-button dot" type="button" aria-label="Notificações" data-soon><svg class="i"><use href="#i-bell"/></svg></button>
+        <span class="avatar top-avatar">J</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- TÍTULO -->
+      <section class="page-heading">
+        <div>
+          <h1>Seu tempo tem uma história.</h1>
+          <p>Revisite seus dias e descubra os hábitos que fazem sentido para você.</p>
+        </div>
+        <a class="primary-button" href="../novo_registro/novoRegistro.html"><svg class="i"><use href="#i-plus"/></svg>Novo registro</a>
+      </section>
+
+      <!-- AVISO -->
+      <section class="notice" role="status">
+        <svg class="i"><use href="#i-info"/></svg>
+        <p>Você está explorando dados de demonstração, não o uso real do seu celular.</p>
+        <div>
+          <a href="#" class="text-button" data-soon>Ver painel vazio</a>
+          <a href="../cadastro/cadastro.html" class="text-button strong">Criar minha conta →</a>
+        </div>
+      </section>
+
+      <!-- FILTROS -->
+      <section class="filter-card" aria-label="Filtros do histórico">
+        <div class="filter-grid">
+          <label>De<input type="date" id="fDe"></label>
+          <label>Até<input type="date" id="fAte"></label>
+          <label>Aplicativo
+            <select id="fApp">
+              <option value="">Todos os aplicativos</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>YouTube</option>
+              <option>WhatsApp</option>
+            </select>
+          </label>
+          <label>Categoria
+            <select id="fCat">
+              <option value="">Todas as categorias</option>
+              <option>Redes sociais</option>
+              <option>Entretenimento</option>
+              <option>Comunicação</option>
+            </select>
+          </label>
         </div>
 
-        <nav class="side-nav side-bottom">
-            <a href="#">
-                <i data-lucide="sliders-horizontal"></i>
-                <span>Configurações</span>
-            </a>
-
-            <a href="#">
-                <i data-lucide="circle-help"></i>
-                <span>Conheça o Pausaê</span>
-            </a>
-        </nav>
-
-        <button class="visitor" type="button">
-            <span class="avatar">J</span>
-
-            <span>
-                <strong>Visitante</strong>
-                <small>Entre no seu ritmo</small>
-            </span>
-
-            <i data-lucide="arrow-right"></i>
-        </button>
-
-    </aside>
-
-
-    <!-- ÁREA PRINCIPAL -->
-    <main class="main-area">
-
-        <!-- CABEÇALHO -->
-        <header class="topbar">
-
-            <div class="breadcrumb">
-                <strong>Histórico</strong>
-                <span></span>
-                <p>Um passo de cada vez.</p>
-            </div>
-
-            <div class="top-actions">
-
-                <span class="demo-pill">
-                    <i data-lucide="sparkles"></i>
-                    Modo demonstração
-                </span>
-
-                <button class="icon-button" type="button" aria-label="Notificações">
-                    <i data-lucide="bell"></i>
-                </button>
-
-                <button class="avatar top-avatar" type="button" aria-label="Perfil">
-                    J
-                </button>
-
-            </div>
-
-        </header>
-
-
-        <!-- CONTEÚDO -->
-        <div class="page-content">
-
-            <!-- TÍTULO -->
-            <section class="page-heading">
-
-                <div>
-                    <h1>Seu tempo tem uma história.</h1>
-
-                    <p>
-                        Revisite seus dias e descubra os hábitos que fazem sentido para você.
-                    </p>
-                </div>
-
-                <button class="primary-button" type="button">
-                    <i data-lucide="plus"></i>
-                    Novo registro
-                </button>
-
-            </section>
-
-
-            <!-- AVISO -->
-            <section class="notice">
-
-                <i data-lucide="info"></i>
-
-                <p>
-                    Você está explorando dados de demonstração, não o uso real do seu celular.
-                </p>
-
-                <div>
-                    <a href="#" class="text-button">Ver painel vazio</a>
-                    <a href="http://127.0.0.1:5500/cadastro/cadastro.html" class="text-button strong">Criar minha conta →</a>
-                </div>
-
-            </section>
-
-
-            <!-- FILTROS -->
-            <section class="filter-card">
-
-                <div class="filter-grid">
-
-                    <label>
-                        De
-                        <input type="date">
-                    </label>
-
-                    <label>
-                        Até
-                        <input type="date">
-                    </label>
-
-                    <label>
-                        Aplicativo
-
-                        <select>
-                            <option>Todos os aplicativos</option>
-                            <option>Instagram</option>
-                            <option>TikTok</option>
-                            <option>YouTube</option>
-                            <option>WhatsApp</option>
-                        </select>
-                    </label>
-
-                    <label>
-                        Categoria
-
-                        <select>
-                            <option>Todas as categorias</option>
-                            <option>Redes sociais</option>
-                            <option>Entretenimento</option>
-                            <option>Comunicação</option>
-                        </select>
-                    </label>
-
-                </div>
-
-                <div class="filter-footer">
-
-                    <p>28 registros · 25h 30min no período</p>
-
-                    <div class="filter-actions">
-                        <button class="text-button" type="button">
-                            Limpar filtros
-                        </button>
-
-                        <button class="soft-button" type="button">
-                            <i data-lucide="calendar-days"></i>
-                            Ver calendário
-                        </button>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- HISTÓRICO DE REGISTROS -->
-            <section class="history-list">
-
-                <!-- DIA ATUAL -->
-                <div class="day-group">
-
-                    <div class="day-heading">
-                        <h2>Hoje</h2>
-                        <span>2h 35min</span>
-                    </div>
-
-
-                    <article class="record">
-
-                        <span class="app-icon instagram">
-                            <img src="./img/instagram.svg" alt="Instagram">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>Instagram</h3>
-                            <p>
-                                Redes sociais
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">55min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-
-                    <article class="record">
-
-                        <span class="app-icon tiktok">
-                            <img src="./img/tiktok.svg" alt="TikTok">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>TikTok</h3>
-                            <p>
-                                Redes sociais
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">40min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-
-                    <article class="record">
-
-                        <span class="app-icon youtube">
-                            <img src="./img/youtube.svg" alt="YouTube">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>YouTube</h3>
-                            <p>
-                                Entretenimento
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">35min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-
-                    <article class="record">
-
-                        <span class="app-icon whatsapp">
-                            <img src="./img/whatsApp.svg" alt="WhatsApp">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>WhatsApp</h3>
-                            <p>
-                                Comunicação
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">25min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-                </div>
-
-
-                <!-- DIA ANTERIOR -->
-                <div class="day-group">
-
-                    <div class="day-heading">
-                        <h2>domingo, 15 de novembro</h2>
-                        <span>4h 35min</span>
-                    </div>
-
-
-                    <article class="record">
-
-                        <span class="app-icon instagram">
-                            <img src="./img/instagram.svg" alt="Instagram">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>Instagram</h3>
-                            <p>
-                                Redes sociais
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">1h 40min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-
-                    <article class="record">
-
-                        <span class="app-icon tiktok">
-                            <img src="./img/tiktok.svg" alt="TikTok">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>TikTok</h3>
-                            <p>
-                                Redes sociais
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">1h 10min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-
-                    <article class="record">
-
-                        <span class="app-icon youtube">
-                            <img src="./img/youtube.svg" alt="YouTube">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>YouTube</h3>
-                            <p>
-                                Entretenimento
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">1h 5min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-
-                    <article class="record">
-
-                        <span class="app-icon whatsapp">
-                            <img src="./img/whatsApp.svg" alt="WhatsApp">
-                        </span>
-
-                        <div class="record-info">
-                            <h3>WhatsApp</h3>
-                            <p>
-                                Comunicação
-                                <span class="manual-tag">manual</span>
-                            </p>
-                        </div>
-
-                        <span class="record-time">40min</span>
-
-                        <div class="record-actions">
-                            <button type="button" aria-label="Editar registro">
-                                <i data-lucide="pencil"></i>
-                            </button>
-
-                            <button class="delete" type="button" aria-label="Excluir registro">
-                                <i data-lucide="trash-2"></i>
-                            </button>
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- COMPARAÇÃO DE DIAS -->
-            <section class="compare-card">
-
-                <div class="compare-heading">
-
-                    <div>
-                        <h2>Cada dia é diferente</h2>
-                        <p>Compare seu tempo de tela entre duas datas.</p>
-                    </div>
-
-                    <i data-lucide="git-compare-arrows"></i>
-
-                </div>
-
-                <div class="compare-grid">
-
-                    <label>
-                        Primeiro dia
-                        <input type="date" value="2026-11-21">
-                    </label>
-
-                    <label>
-                        Comparar com
-                        <input type="date" value="2026-11-20">
-                    </label>
-
-                    <div class="compare-result">
-                        <span>
-                            2h 35min versus 3h 35min
-                            <br>
-                            <small>1h a menos no primeiro dia.</small>
-                        </span>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- RODAPÉ -->
-            <footer class="footer">
-
-                <span>
-                    Feito para você se reconectar com a vida.
-                    <i data-lucide="heart"></i>
-                </span>
-
-                <div>
-                    <a href="#">Privacidade</a>
-                    <a href="#">Termos de uso</a>
-                    <span>© 2026 Pausaê</span>
-                </div>
-
-            </footer>
-
+        <div class="filter-footer">
+          <p id="resumo" aria-live="polite">0 registros · 0min no período</p>
+          <div class="filter-actions">
+            <button class="text-button" type="button" id="limpar">Limpar filtros</button>
+            <button class="soft-button" type="button" data-soon><svg class="i"><use href="#i-caldays"/></svg>Ver calendário</button>
+          </div>
         </div>
+      </section>
+
+      <!-- LISTA DE REGISTROS (montada pelo historico.js) -->
+      <section class="history-list" id="lista" aria-label="Registros por dia"></section>
+
+      <!-- COMPARAÇÃO DE DIAS -->
+      <section class="compare-card">
+        <div class="compare-heading">
+          <div>
+            <h2>Cada dia é diferente</h2>
+            <p>Compare seu tempo de tela entre duas datas.</p>
+          </div>
+          <svg class="i"><use href="#i-compare"/></svg>
+        </div>
+
+        <div class="compare-grid">
+          <label>Primeiro dia<input type="date" id="cmpA"></label>
+          <label>Comparar com<input type="date" id="cmpB"></label>
+          <div class="compare-result" id="cmpOut" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Feito para você se reconectar com a vida. <svg class="i"><use href="#i-heart"/></svg></span>
+        <div>
+          <a href="#" data-soon>Privacidade</a>
+          <a href="#" data-soon>Termos de uso</a>
+          <span>© 2026 Pausaê</span>
+        </div>
+      </footer>
 
     </main>
-
+  </div>
 </div>
 
+<!-- Confirmação antes de excluir -->
+<dialog id="delDlg" aria-labelledby="delTitle">
+  <div class="dlg">
+    <h2 id="delTitle">Excluir este registro?</h2>
+    <p id="delText"></p>
+    <div class="dlg-actions">
+      <button class="dlg-btn" type="button" id="delCancel" autofocus>Manter registro</button>
+      <button class="dlg-btn danger" type="button" id="delOk">Excluir</button>
+    </div>
+  </div>
+</dialog>
 
-<!-- ÍCONES LUCIDE -->
-<script src="https://unpkg.com/lucide@latest"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./historico.js"></script>
 
-<script>
-    lucide.createIcons();
-</script>
-
-
+<!-- ===== Widget de acessibilidade (adicionado pelo grupo) ===== -->
 <script>
 (function () {
     var VERSION = "2.0.14";
@@ -673,7 +335,6 @@
     }
 })();
 </script>
-
 
 </body>
 </html>

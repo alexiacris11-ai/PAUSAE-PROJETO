@@ -1,0 +1,46 @@
+/* =====================================
+   LOGO PAUSAÊ (desenhada em código)
+   Troca de cor sozinha no modo escuro,
+   quando o <html> tem data-theme="dark".
+   Tamanho: mude o font-size do .pausae-logo.
+===================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap');
+
+:root {
+  --logo-ink: #17213a;     /* telefone e "Pausa" */
+  --logo-accent: #138473;  /* o "ê" */
+  --logo-tag: #8a79c8;     /* MAIS VIDA. MENOS TELA. */
+}
+:root[data-theme="dark"] {
+  --logo-ink: #f6f5fc;
+  --logo-accent: #f6f5fc;
+  --logo-tag: #a99bf0;
+}
+
+.pausae-logo {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .75em;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--logo-ink);
+  text-decoration: none;
+}
+.pausae-logo__mark { width: 2.9em; height: 2.9em; flex: none; margin-top: -.2em; }
+.pausae-logo__text { display: flex; flex-direction: column; gap: .6em; }
+.pausae-logo__name {
+  font-family: 'Plus Jakarta Sans', 'Hind', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 1.95em;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.pausae-logo__name span { color: var(--logo-accent); }
+.pausae-logo__tag {
+  font-family: 'Plus Jakarta Sans', 'Hind', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: .52em;
+  letter-spacing: .14em;
+  white-space: nowrap;
+  color: var(--logo-tag);
+}
