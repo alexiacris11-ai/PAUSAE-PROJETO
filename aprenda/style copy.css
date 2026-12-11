@@ -442,39 +442,287 @@ footer p svg { width: 11px; height: 11px; vertical-align: -1px; margin-left: 3px
 .footer-links a:hover { color: var(--roxo); }
 
 
+
 /* =====================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE - PAUSAÊ
 ===================================== */
 
-@media (max-width: 1200px) {
-  .cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
+/* TABLETS */
 @media (max-width: 850px) {
-  .sidebar { width: 75px; min-width: 75px; padding: 20px 8px; }
-  .logo { padding: 0; display: flex; justify-content: center; }
-  .logo img { width: 40px; height: 40px; object-fit: cover; object-position: left center; }
-  .menu-titulo, .menu a span, .sidebar-card, .sidebar-bottom a span, .usuario-info, .usuario-seta { display: none; }
-  .menu a, .sidebar-bottom > a { justify-content: center; padding: 0; }
-  .usuario { justify-content: center; }
 
-  .conteudo { margin-left: 75px; width: calc(100% - 75px); }
-  .tempo-layout { grid-template-columns: 1fr; }
-  .filtros { flex-direction: column; align-items: stretch; }
+    .container {
+        flex-direction: column;
+    }
+
+    /* Menu vira uma navegação horizontal */
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        padding: 12px 15px;
+        overflow: visible;
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .logo {
+        margin-bottom: 12px;
+        padding: 0;
+    }
+
+    .logo img {
+        height: 48px;
+        width: auto;
+    }
+
+    .menu-titulo,
+    .sidebar-card,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        scrollbar-width: thin;
+    }
+
+    .menu a {
+        white-space: nowrap;
+        min-height: 40px;
+        padding: 0 12px;
+    }
+
+    .conteudo {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .conteudo-interno {
+        padding: 25px;
+    }
+
+    .tempo-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cursos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
+/* CELULARES */
 @media (max-width: 600px) {
-  .topbar { padding: 0 15px; }
-  .topbar-titulo span, .modo-demo { display: none; }
-  .topbar-acoes { gap: 12px; }
-  .conteudo-interno { padding: 25px 15px; }
-  .introducao h2 { font-size: 20px; }
-  .aviso { flex-wrap: wrap; align-items: flex-start; }
-  .aviso-acoes { margin-left: 0; width: 100%; flex-wrap: wrap; }
-  .painel-tempo { padding: 20px; }
-  .painel-tempo h2 { font-size: 19px; }
-  .cursos { grid-template-columns: 1fr; }
-  .categoria { height: 40px; }
-  .secao-cabecalho { align-items: flex-start; flex-direction: column; gap: 12px; }
-  footer { flex-direction: column; gap: 15px; align-items: flex-start; }
+
+    body {
+        font-size: 14px;
+    }
+
+    .topbar {
+        height: 60px;
+        padding: 0 15px;
+    }
+
+    .topbar-titulo {
+        gap: 8px;
+    }
+
+    .topbar-titulo span,
+    .modo-demo {
+        display: none;
+    }
+
+    .topbar-acoes {
+        gap: 12px;
+    }
+
+    .topbar-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .conteudo-interno {
+        padding: 22px 15px;
+    }
+
+    /* INTRODUÇÃO */
+    .introducao {
+        margin-bottom: 22px;
+    }
+
+    .introducao h2 {
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    .introducao p {
+        line-height: 1.7;
+    }
+
+    /* AVISO */
+    .aviso {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .aviso-acoes {
+        width: 100%;
+        margin-left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        white-space: normal;
+    }
+
+    /* PAINEL DE TEMPO */
+    .painel-tempo {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .painel-tempo h2 {
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+    .painel-descricao {
+        line-height: 1.8;
+    }
+
+    .tempo-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tempo-resultado {
+        padding: 18px;
+    }
+
+    /* CATÁLOGO */
+    .secao-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .secao-cabecalho h2 {
+        font-size: 19px;
+    }
+
+    .transparencia {
+        padding: 15px;
+    }
+
+    .transparencia p {
+        line-height: 1.8;
+    }
+
+    /* FILTROS */
+    .filtros {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .filtro-tempo,
+    .filtro-checkbox {
+        width: 100%;
+    }
+
+    .filtro-checkbox {
+        min-height: 46px;
+        padding: 10px;
+    }
+
+    /* CATEGORIAS */
+    .categorias {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .categoria {
+        flex: 0 0 auto;
+        height: 42px;
+    }
+
+    /* CURSOS */
+    .cursos {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .curso-card {
+        width: 100%;
+    }
+
+    .curso-topo {
+        height: 105px;
+    }
+
+    .curso-info {
+        padding: 17px;
+    }
+
+    .curso-descricao {
+        line-height: 1.8;
+    }
+
+    .botao {
+        min-height: 46px;
+        height: auto;
+        padding: 10px;
+    }
+
+    /* METAS */
+    .secao-metas h2 {
+        font-size: 19px;
+    }
+
+    .lista-vazia {
+        padding: 20px;
+    }
+
+    /* RODAPÉ */
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+
+    .conteudo-interno {
+        padding: 18px 12px;
+    }
+
+    .painel-tempo {
+        padding: 16px 13px;
+    }
+
+    .logo img {
+        height: 42px;
+    }
+
+    .menu a {
+        font-size: 12px;
+        padding: 0 9px;
+    }
 }
