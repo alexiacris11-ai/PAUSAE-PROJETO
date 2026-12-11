@@ -233,5 +233,108 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="./historico.js"></script>
+
+<!-- ===== Widget de acessibilidade (adicionado pelo grupo) ===== -->
+<script>
+(function () {
+    var VERSION = "2.0.14";
+    var SRC = "https://cdn.jsdelivr.net/npm/accessibility-widgets@" + VERSION + "/widget.js";
+    var SRI = "sha384-4Llnt2HvQNF9unIk80zBvt0ZnofRUlBkQE8RILILsmmpWVigK2KO4fKvYQU32PYz";
+    var LANG_KEY = "accessibilityWidgetLanguage";
+
+    // Evita carregar o widget mais de uma vez
+    if (document.getElementById("a11y-widget-script")) return;
+
+    // Define português como idioma inicial
+    try {
+        if (!localStorage.getItem(LANG_KEY)) {
+            localStorage.setItem(LANG_KEY, "pt");
+        }
+    } catch (_) {}
+
+    // Ajusta a posição conforme o tamanho da tela
+    var mobile = window.matchMedia("(max-width: 600px)").matches;
+
+    window.ACCESSIBILITY_WIDGET_CONFIG = {
+        enableBiggerText: true,
+        enableHighContrast: true,
+        enableColorFilter: true,
+        enableDyslexiaFont: true,
+        enableLineHeight: true,
+        enableTextSpacing: true,
+        enablePauseAnimations: true,
+        enableBiggerCursor: true,
+        enableVoiceControl: false,
+
+        widgetPosition: {
+            side: "right",
+            right: mobile ? "14px" : "20px",
+            bottom: mobile ? "14px" : "20px"
+        },
+
+        colors: {
+            primary: "#00205e",
+            secondary: "#ffffff",
+            optionBg: "#ffffff",
+            optionText: "#101a33",
+            optionIcon: "#101a33"
+        },
+
+        button: {
+            size: mobile ? "52px" : "56px",
+            borderRadius: "100px",
+            iconSize: "32px",
+            shadow: "0 4px 12px rgba(0, 3, 37, 0.35)"
+        }
+    };
+
+    var script = document.createElement("script");
+    script.id = "a11y-widget-script";
+    script.src = SRC;
+    script.integrity = SRI;
+    script.crossOrigin = "anonymous";
+
+    script.onload = function () {
+        ajustar();
+
+        // Observa a criação do botão para ajustar sua descrição
+        var observer = new MutationObserver(ajustar);
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    };
+
+    document.head.appendChild(script);
+
+    function ajustar() {
+        var host = document.getElementById(
+            "snn-accessibility-widget-container"
+        );
+
+        var btn = host &&
+            host.shadowRoot &&
+            host.shadowRoot.getElementById("snn-accessibility-button");
+
+        if (!btn) return;
+
+        var idioma = "pt";
+
+        try {
+            idioma = localStorage.getItem(LANG_KEY) || "pt";
+        } catch (_) {}
+
+        if (idioma === "pt") {
+            btn.setAttribute(
+                "aria-label",
+                "Abrir menu de acessibilidade"
+            );
+        }
+
+        btn.setAttribute("aria-haspopup", "dialog");
+    }
+})();
+</script>
+
 </body>
 </html>
