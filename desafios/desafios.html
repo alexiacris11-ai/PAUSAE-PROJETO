@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafios | Pausaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<script>
+  /* Aplica o tema salvo antes de a página aparecer (evita piscar) */
+  try {
+    var t = localStorage.getItem('pausae-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="../logo.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- ===== Biblioteca de ícones (usada com <svg class="i"><use href="#i-nome"/></svg>) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9L17 22l-5-3-5 3 1.5-9.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+</svg>
+
+<div class="app-shell">
+
+  <!-- ===== MENU LATERAL ===== -->
+  <aside class="sidebar" id="menu" aria-label="Menu principal">
+
+    <a class="pausae-logo" href="../meu_painel/meuPainel.html" aria-label="Pausaê · Mais vida. Menos tela. Ir para Meu painel">
+      <svg class="pausae-logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="pausaeArc" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="40" y2="0">
+            <stop offset="0" stop-color="#9271d1"/>
+            <stop offset="1" stop-color="#2fb09b"/>
+          </linearGradient>
+        </defs>
+        <path d="M11.1 37.3A20 20 0 1 1 36.9 37.3" fill="none" stroke="url(#pausaeArc)" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="13.5" y="10" width="21" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M20.5 14.6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M21.3 24v8M26.7 24v8" stroke="#9271d1" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="pausae-logo__text">
+        <span class="pausae-logo__name">Pausa<span>ê</span></span>
+        <span class="pausae-logo__tag">MAIS VIDA. MENOS TELA.</span>
+      </span>
+    </a>
+
+    <p class="side-label">SEU ESPAÇO DE<br>EQUILÍBRIO</p>
+
+    <nav class="side-nav side-main">
+      <a href="../meu_painel/meuPainel.html"><svg class="i"><use href="#i-home"/></svg>Meu painel</a>
+      <a href="../novo_registro/novoRegistro.html"><svg class="i"><use href="#i-plus"/></svg>Novo registro</a>
+      <a href="../historico/historico.html"><svg class="i"><use href="#i-cal"/></svg>Histórico</a>
+      <a href="../meuProgresso/meuProgresso.html"><svg class="i"><use href="#i-chart"/></svg>Meu progresso</a>
+      <a href="./desafios.html" class="active" aria-current="page"><svg class="i"><use href="#i-trophy"/></svg>Desafios<span class="nav-count">7</span></a>
+      <a href="#" data-soon><svg class="i"><use href="#i-gift"/></svg>Recompensas</a>
+      <a href="../merPersonagem/meuPersonagem.html"><svg class="i"><use href="#i-user"/></svg>Meu personagem</a>
+      <a href="../aprenda/aprenda.html"><svg class="i"><use href="#i-book"/></svg>Aprenda</a>
+      <a href="#" data-soon><svg class="i"><use href="#i-users"/></svg>Comunidade</a>
+      <a href="#" data-soon><svg class="i"><use href="#i-user"/></svg>Meu perfil</a>
+    </nav>
+
+    <div class="pause-card">
+      <svg class="i"><use href="#i-sprout"/></svg>
+      <strong>Pequenas pausas.<br>Grandes mudanças.</strong>
+      <p>Seu bem-estar começa com um momento para você.</p>
+    </div>
+
+    <nav class="side-nav side-bottom">
+      <a href="#" data-soon><svg class="i"><use href="#i-sliders"/></svg><span>Configurações</span></a>
+      <a href="#" data-soon><svg class="i"><use href="#i-help"/></svg><span>Conheça o Pausaê</span></a>
+    </nav>
+
+    <div class="visitor">
+      <span class="avatar">J</span>
+      <span><strong>Visitante</strong><small>Entre no seu ritmo</small></span>
+      <svg class="i"><use href="#i-arrow"/></svg>
+    </div>
+
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+
+  <!-- ===== ÁREA PRINCIPAL ===== -->
+  <div class="main-area">
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+      <div class="breadcrumb">
+        <button class="icon-button menu-button" id="menuBtn" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+        <strong>Desafios</strong>
+        <span></span>
+        <p>Um passo de cada vez.</p>
+      </div>
+
+      <div class="top-actions">
+        <button class="theme-button" id="themeBtn" type="button" aria-label="Alternar tema escuro" aria-pressed="false"><svg class="i"><use href="#i-moon"/></svg></button>
+        <span class="demo-pill"><svg class="i"><use href="#i-sparkle"/></svg><span>Modo demonstração</span></span>
+        <button class="icon-button dot" type="button" aria-label="Notificações" data-soon><svg class="i"><use href="#i-bell"/></svg></button>
+        <span class="avatar top-avatar">J</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- TÍTULO -->
+      <section class="page-heading">
+        <div>
+          <h1>Mais vida acontece lá fora.</h1>
+          <p>Descubra eventos e experiências presenciais, no seu ritmo. Seu próximo encontro pode começar com uma pequena pausa.</p>
+        </div>
+      </section>
+
+      <!-- AVISO -->
+      <section class="notice" role="status">
+        <svg class="i"><use href="#i-info"/></svg>
+        <p>Você está explorando dados de demonstração, não o uso real do seu celular.</p>
+        <div>
+          <a href="#" class="text-button" data-soon>Ver painel vazio</a>
+          <a href="../cadastro/cadastro.html" class="text-button strong">Criar minha conta →</a>
+        </div>
+      </section>
+
+      <!-- NÍVEL E XP -->
+      <section class="nivel" aria-label="Seu nível e experiência">
+        <span class="nivel-ico"><svg class="i"><use href="#i-trophy"/></svg></span>
+        <div class="nivel-info">
+          <h2 id="nivelNome">Nível 1 · Primeiros passos</h2>
+          <p id="nivelTexto">1 conquista registrada, incluindo desafios anteriores. Seu progresso continua com você.</p>
+          <div class="barra" id="nivelBarra" role="progressbar" aria-label="Progresso no nível atual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><span id="nivelPreench"></span></div>
+        </div>
+        <p class="nivel-xp"><strong id="xpTotal">10</strong> <small>XP</small></p>
+      </section>
+
+      <!-- AVISO DE TRANSPARÊNCIA -->
+      <section class="transparencia">
+        <svg class="i"><use href="#i-info"/></svg>
+        <div>
+          <h2>Inspiração, sem informações inventadas como se fossem reais.</h2>
+          <p>Os eventos iniciais são demonstrativos. Organizações, datas, horários, endereços e preços são exemplos, não uma programação confirmada. As imagens foram geradas por IA e são apenas ilustrativas. Não realizamos inscrições nem verificamos presença.</p>
+        </div>
+      </section>
+
+      <!-- FILTROS -->
+      <section class="filter-card" aria-labelledby="t-filtros">
+        <h2 id="t-filtros"><svg class="i"><use href="#i-search"/></svg>Encontre algo que combine com você</h2>
+        <div class="filter-grid">
+          <label>Categoria
+            <select id="fCat"><option value="">Todas as categorias</option></select>
+          </label>
+          <label>Data
+            <input type="date" id="fData">
+          </label>
+          <label>Cidade, bairro ou endereço
+            <input type="text" id="fLocal" placeholder="Ex.: São Paulo ou Centro" autocomplete="off">
+          </label>
+          <label>Minha participação
+            <select id="fPart">
+              <option value="">Todos os eventos</option>
+              <option value="confirmados">Com participação confirmada</option>
+              <option value="pendentes">Ainda não confirmados</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-footer">
+          <p>Localização informada por você, sem acesso automático ao GPS.</p>
+          <button class="text-button strong" type="button" id="fLimpar"><svg class="i"><use href="#i-refresh"/></svg>Limpar filtros</button>
+        </div>
+      </section>
+
+      <!-- LISTA DE EVENTOS -->
+      <div class="list-head">
+        <h2>Um convite para viver o agora.</h2>
+        <p id="contagem" aria-live="polite">7 experiências nesta seleção</p>
+      </div>
+
+      <section class="ev-grid" id="lista" aria-label="Experiências"></section>
+
+      <p class="auto-nota">
+        <svg class="i"><use href="#i-shield"/></svg>
+        <span>A participação é autodeclarada. Confirmar não realiza inscrição, não reserva vagas e não comprova presença. Exemplos podem gerar uma conclusão demonstrativa na conta, sempre com a mesma recompensa do painel e sem repetição de XP.</span>
+      </p>
+
+      <footer class="footer">
+        <span>Feito para você se reconectar com a vida. <svg class="i"><use href="#i-heart"/></svg></span>
+        <div>
+          <a href="#" data-soon>Privacidade</a>
+          <a href="#" data-soon>Termos de uso</a>
+          <span>© 2026 Pausaê</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<!-- Detalhes de uma experiência -->
+<dialog id="detDlg" aria-labelledby="detTitulo">
+  <div class="dlg wide" id="detCorpo"></div>
+</dialog>
+
+<!-- Confirmar participação -->
+<dialog id="confDlg" aria-labelledby="confTitulo">
+  <div class="dlg">
+    <h2 id="confTitulo">Confirmar sua participação?</h2>
+    <p id="confTexto"></p>
+    <div class="dlg-actions">
+      <button class="dlg-btn" type="button" id="confCancel" autofocus>Agora não</button>
+      <button class="dlg-btn primary" type="button" id="confOk">Confirmar participação</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./desafios.js"></script>
+</body>
+</html>
