@@ -1,85 +1,111 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
-    <title>Cadastro - Pausaê</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar conta | Pausaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<script>
+  /* Aplica o tema salvo antes de a página aparecer (evita piscar) */
+  try {
+    var t = localStorage.getItem('pausae-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="../logo.css">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-    <!-- CABEÇALHO -->
-    <div class="logo">
-        <img src="./img/logo.png" alt="Pausaê">
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 4-13 15-14 0 10-5 14-12 14M5 19c2-5 5-8 9-10"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+</svg>
 
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="container-cadastro">
+<header class="top">
+  <a class="pausae-logo" href="../login/login.html" aria-label="Pausaê · Mais vida. Menos tela. Ir para o login">
+    <svg class="pausae-logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="pausaeArc" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="40" y2="0">
+          <stop offset="0" stop-color="#9271d1"/>
+          <stop offset="1" stop-color="#2fb09b"/>
+        </linearGradient>
+      </defs>
+      <path d="M11.1 37.3A20 20 0 1 1 36.9 37.3" fill="none" stroke="url(#pausaeArc)" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="13.5" y="10" width="21" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M20.5 14.6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M21.3 24v8M26.7 24v8" stroke="#9271d1" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <span class="pausae-logo__text">
+      <span class="pausae-logo__name">Pausa<span>ê</span></span>
+      <span class="pausae-logo__tag">MAIS VIDA. MENOS TELA.</span>
+    </span>
+  </a>
 
-        <!-- APRESENTAÇÃO DA PLATAFORMA -->
-        <section class="apresentacao">
+  <div class="top-right">
+    <a class="know" href="#" data-soon>Conheça o Pausaê <svg class="i"><use href="#i-external"/></svg></a>
+    <button class="theme-button" id="themeBtn" type="button" aria-label="Alternar tema escuro" aria-pressed="false"><svg class="i"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
 
-            <h3>MAIS VIDA. MENOS TELA.</h3>
+<main class="stage">
 
-            <h1>
-                Seu próximo recomeço pode ser uma pausa.
-            </h1>
+  <section class="hero">
+    <p class="eyebrow"><svg class="i"><use href="#i-leaf"/></svg>MAIS VIDA. MENOS TELA.</p>
+    <h1>Seu próximo recomeço pode ser uma <span>pausa.</span></h1>
+    <p>Uma relação mais leve com a tecnologia começa com um pequeno passo. E você não precisa dar esse passo sozinho.</p>
+    <img class="photo" src="./img/login-foto.jpg.webp" alt="" width="1200" height="799">
+  </section>
 
-            <p>
-                Uma relação mais leve com a tecnologia começa
-                com um pequeno passo. E você não precisa dar
-                esse passo sozinho.
-            </p>
+  <section class="panel" aria-labelledby="cadTitle">
+    <div class="panel-icon" aria-hidden="true"><svg class="i"><use href="#i-sprout"/></svg></div>
+    <h2 id="cadTitle">Vamos começar?</h2>
+    <p class="sub">Crie sua conta e encontre seu equilíbrio digital.</p>
 
-            <img
-                src="./img/Captura de tela 2026-11-13 205149.png"
-                alt="Mulher escrevendo em um caderno"
-            >
+    <form id="cadForm" novalidate>
+      <div class="field">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?" autocomplete="given-name" maxlength="40" aria-describedby="eNome">
+        <p class="err" id="eNome" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" inputmode="email" aria-describedby="eEmail">
+        <p class="err" id="eEmail" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="Pelo menos 8 caracteres" autocomplete="new-password" aria-describedby="eSenha">
+        <p class="err" id="eSenha" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="confirme">Confirmar senha</label>
+        <input id="confirme" name="confirme" type="password" placeholder="Mais uma vez, para confirmar" autocomplete="new-password" aria-describedby="eConfirme">
+        <p class="err" id="eConfirme" role="alert"></p>
+      </div>
 
-        </section>
+      <div class="field terms-wrap">
+        <label class="terms"><input type="checkbox" id="termos" aria-describedby="eTermos"><span>Li e aceito os <a href="#" data-soon>Termos de uso</a> e a <a href="#" data-soon>Política de privacidade</a>.</span></label>
+        <p class="err" id="eTermos" role="alert"></p>
+      </div>
 
-        <!-- FORMULÁRIO DE CADASTRO -->
-        <section class="formulario-container">
+      <button class="submit" type="submit">Criar minha conta <svg class="i"><use href="#i-arrow"/></svg></button>
+    </form>
 
-            <form id="cadastro">
+    <p class="signup">Já tem seu espaço? <a href="../login/login.html">Entre aqui</a></p>
+    <div class="demo"><a href="../meu_painel/meuPainel.html">Explorar o painel demonstrativo sem cadastro →</a></div>
+  </section>
 
-                <div class="titulo-cadastro">
-                    <img src="./img/coracaoForm.png" alt="">
-                    <h2>Cadastre-se</h2>
-                </div>
+</main>
 
-                <label for="nomeComp">Nome completo:</label>
-                <input type="text" id="nomeComp"
-                    name="nomeComp" required>
-
-                <label for="email-cad">E-mail:</label>
-                <input type="email" id="email-cad"
-                    name="email-cad" required>
-
-                <label for="idade">Idade:</label>
-                <input type="number" id="idade"
-                    name="idade" required>
-
-                <label for="tell">Celular:</label>
-                <input type="tel" id="tell"
-                    name="tell" required>
-
-                <label for="senha">Senha:</label>
-                <input type="password" id="senha"
-                    name="senha" maxlength="20" required>
-
-                <label for="confirme">Confirme a senha:</label>
-                <input type="password" id="confirme"
-                    name="confirme" maxlength="20" required>
-
-                <button type="submit">Criar conta</button>
-
-            </form>
-
-        </section>
-
-    </main>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./cadastro.js"></script>
 </body>
 </html>

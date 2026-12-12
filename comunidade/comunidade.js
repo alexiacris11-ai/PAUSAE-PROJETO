@@ -1,6 +1,23 @@
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Aviso rápido (toast) ---------- */
+  const toast = $('#toast');
+  let toastTimer;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  /* "Reduzir movimentos" (definido em Configurações) */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || (() => {
+    try { return localStorage.getItem('pausae-motion') === '1'; } catch (e) { return false; }
+  })();
 
 /* ---------- Personagens (SVG inline, no lugar das imagens do Figma) ---------- */
 const cast = {
@@ -32,46 +49,20 @@ const character = c => `<svg viewBox="0 0 120 250" aria-hidden="true">
 </svg>`;
 const paintChars = () => $$('[data-char]').forEach(el => (el.innerHTML = character(cast[el.dataset.char])));
 
-/* ---------- Aviso rápido (toast) ---------- */
-const toast = $('#toast');
-let toastTimer;
-function say(msg) {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
-}
 
-/* Links e botões que ainda não têm destino */
-document.addEventListener('click', e => {
-  const el = e.target.closest('[data-soon]');
-  if (!el) return;
-  e.preventDefault();
-  say('Disponível na versão completa.');
-});
+  /* ---------- Seu nível de verdade (mesmo XP do Desafios) ---------- */
+  (function nivelReal() {
+    const XP = { 'exposicao': 20, 'cinema-sala': 15, 'cinema-ar-livre': 20, 'musica': 20, 'caminhada': 10, 'ceramica': 25, 'feira': 15 };
+    let conf = [];
+    try { const v = JSON.parse(localStorage.getItem('pausae-eventos') || '[]'); if (Array.isArray(v)) conf = v; } catch (e) {}
+    const xp = Object.keys(XP).reduce((s, id) => s + (conf.indexOf(id) !== -1 ? XP[id] : 0), 10);
+    const nivel = [0, 100, 250, 450].filter(m => xp >= m).length;
+    const lvl = $('.person[data-name="Você"] .lvl');
+    if (lvl) lvl.textContent = 'Nível ' + nivel + ' · sua prévia';
+    const btn = $('.person[data-name="Você"]');
+    if (btn) btn.setAttribute('aria-label', 'Você, nível ' + nivel + ', sua prévia');
+  })();
 
-/* ---------- Menu lateral no celular ---------- */
-const menuBtn = $('#menuBtn');
-function setMenu(open) {
-  document.body.classList.toggle('nav-open', open);
-  menuBtn.setAttribute('aria-expanded', open);
-}
-menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
-$('[data-close]').addEventListener('click', () => setMenu(false));
-document.addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
-
-/* ---------- Tema claro/escuro ---------- */
-const themeBtn = $('#themeBtn');
-function setTheme(dark) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  themeBtn.setAttribute('aria-pressed', dark);
-  try { localStorage.setItem('pausae-theme', dark ? 'dark' : 'light'); } catch (_) {}
-}
-try { setTheme(localStorage.getItem('pausae-theme') === 'dark'); } catch (_) {}
-themeBtn.addEventListener('click', () => setTheme(themeBtn.getAttribute('aria-pressed') !== 'true'));
-
-/* Tudo daqui para baixo só roda na página Comunidade */
-if ($('#praca')) {
 /* ---------- Abas: trocam o conteúdo abaixo da praça ---------- */
 const tabs = $$('[role=tab]');
 const views = $$('.view');
@@ -186,5 +177,36 @@ document.addEventListener('click', e => {
   say(joined ? 'Você entrou na prévia. Nada é enviado nem comprovado.' : 'Você saiu da prévia.');
 });
 
-paintChars();
-}
+
+  paintChars();
+
+  /* ---------- Tema escuro (mesma chave das outras páginas) ---------- */
+  const root = document.documentElement, themeBtn = $('#themeBtn');
+  const sincTema = () => themeBtn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+  sincTema();
+  themeBtn.addEventListener('click', () => {
+    const dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('pausae-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    sincTema();
+  });
+
+  /* ---------- Menu no celular ---------- */
+  const menu = $('#menu'), scrim = $('#scrim'), menuBtn = $('#menuBtn');
+  function menuAberto(abrir) {
+    menu.classList.toggle('open', abrir);
+    scrim.classList.toggle('show', abrir);
+    menuBtn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', () => menuAberto(!menu.classList.contains('open')));
+  scrim.addEventListener('click', () => menuAberto(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') menuAberto(false); });
+
+  /* ---------- Links ainda não ligados ---------- */
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-soon]');
+    if (!el) return;
+    e.preventDefault();
+    say('Disponível na versão completa.');
+  });
+})();
