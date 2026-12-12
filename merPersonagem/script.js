@@ -102,7 +102,6 @@ const categoryNames = {
     accessory: "Acessórios"
 };
 
-
 /* =========================================
    ELEMENTOS DA PÁGINA
 ========================================= */
@@ -112,6 +111,7 @@ const itemsGrid = document.getElementById("itemsGrid");
 const categoryTitle = document.getElementById("categoryTitle");
 const chooseButton = document.getElementById("chooseItem");
 const coinCount = document.getElementById("coinCount");
+const coinLabel = document.getElementById("coinLabel");
 const coinsBadge = document.querySelector(".coins");
 const characterStage = document.getElementById("characterStage");
 const inventoryModal = document.getElementById("inventoryModal");
@@ -119,6 +119,51 @@ const inventoryList = document.getElementById("inventoryList");
 const openInventory = document.getElementById("openInventory");
 const closeInventory = document.getElementById("closeInventory");
 const toast = document.getElementById("toast");
+
+
+/* =========================================
+   MOEDAS (vêm do XP dos Desafios)
+   moedas = XP total − moedas já gastas em itens
+   O XP é o mesmo da página Desafios: 10 de base
+   + o XP de cada evento com participação confirmada.
+========================================= */
+
+const KEY_CHARACTER = "pausae-personagem";   // itens comprados, em uso e moedas gastas
+const KEY_EVENTS = "pausae-eventos";         // eventos confirmados (página Desafios)
+const BASE_XP = 10;
+
+const EVENT_XP = {
+    "exposicao": 20,
+    "cinema-sala": 15,
+    "cinema-ar-livre": 20,
+    "musica": 20,
+    "caminhada": 10,
+    "ceramica": 25,
+    "feira": 15
+};
+
+function totalXp() {
+
+    let confirmed = [];
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(KEY_EVENTS) || "[]");
+        if (Array.isArray(saved)) {
+            confirmed = saved;
+        }
+    } catch (error) {}
+
+    let xp = BASE_XP;
+
+    Object.keys(EVENT_XP).forEach(id => {
+        if (confirmed.includes(id)) {
+            xp += EVENT_XP[id];
+        }
+    });
+
+    return xp;
+
+}
 
 
 /* =========================================
@@ -133,9 +178,8 @@ let selectedItem = null;
 // teste temporário: { categoria: idDoItem }
 let preview = {};
 
-let coins = 10;
-
-// ids dos itens que o usuário já escolheu/desbloqueou
+// moedas já gastas e ids dos itens que o usuário já escolheu/desbloqueou
+let spent = 0;
 let owned = [];
 
 // o que o personagem está vestindo de verdade
@@ -152,6 +196,74 @@ const equipped = {
     glasses: "glasses0",
     accessory: "accessory0"
 };
+
+const defaults = { ...equipped };
+
+function getCoins() {
+    return Math.max(0, totalXp() - spent);
+}
+
+
+/* =========================================
+   SALVAR E CARREGAR (neste navegador)
+========================================= */
+
+function save() {
+
+    try {
+        localStorage.setItem(KEY_CHARACTER, JSON.stringify({ spent, owned, equipped }));
+    } catch (error) {}
+
+}
+
+function load() {
+
+    let data = null;
+
+    try {
+        data = JSON.parse(localStorage.getItem(KEY_CHARACTER) || "null");
+    } catch (error) {}
+
+    if (!data || typeof data !== "object") {
+        return;
+    }
+
+    if (typeof data.spent === "number" && data.spent >= 0 && isFinite(data.spent)) {
+        spent = Math.floor(data.spent);
+    }
+
+    if (Array.isArray(data.owned)) {
+
+        // só aceita itens que existem e que custam moedas ou são "reais"
+        owned = data.owned.filter(id => {
+            const found = findItem(id);
+            return found && !found.item.none;
+        });
+
+    }
+
+    if (data.equipped && typeof data.equipped === "object") {
+
+        for (const category in defaults) {
+
+            const found = findItem(data.equipped[category]);
+
+            if (!found || found.category !== category) {
+                continue;
+            }
+
+            // item pago só vale se estiver no inventário
+            if (found.item.price > 0 && !owned.includes(found.item.id)) {
+                continue;
+            }
+
+            equipped[category] = found.item.id;
+
+        }
+
+    }
+
+}
 
 
 /* =========================================
@@ -209,18 +321,31 @@ function showToast(message) {
 
     toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-    }, 2200);
+    }, 2600);
 
 }
 
-function updateCoins() {
+function updateCoins(animate) {
+
+    const coins = getCoins();
 
     coinCount.textContent = coins;
+    coinLabel.textContent = coins === 1 ? "moeda" : "moedas";
 
-    coinsBadge.classList.add("pulse");
+    if (animate) {
 
-    setTimeout(() => coinsBadge.classList.remove("pulse"), 300);
+        coinsBadge.classList.add("pulse");
 
+        setTimeout(() => coinsBadge.classList.remove("pulse"), 300);
+
+    }
+
+}
+
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
 }
 
 
@@ -244,7 +369,7 @@ function characterSVG(look, { mini = false } = {}) {
 
 
     /* sombra */
-    layers.push(`<ellipse cx="120" cy="323" rx="55" ry="9" fill="#d9d5e2"/>`);
+    layers.push(`<ellipse class="char-shadow" cx="120" cy="323" rx="55" ry="9"/>`);
 
 
     /* cabelo longo (parte de trás) */
@@ -635,10 +760,12 @@ function selectItem(item) {
 
 function updateChooseButton() {
 
+    const coins = getCoins();
+
     if (!selectedItem) {
 
         chooseButton.disabled = true;
-        chooseButton.innerHTML = `${icons.check} Escolha um item`;
+        chooseButton.innerHTML = "Escolha um item";
 
         return;
 
@@ -685,10 +812,11 @@ chooseButton.addEventListener("click", () => {
     }
 
     const item = selectedItem;
+    let spentNow = false;
 
     if (isLocked(item)) {
 
-        if (coins < item.price) {
+        if (getCoins() < item.price) {
 
             showToast("Você ainda não tem moedas suficientes.");
 
@@ -696,9 +824,8 @@ chooseButton.addEventListener("click", () => {
 
         }
 
-        coins -= item.price;
-
-        updateCoins();
+        spent += item.price;
+        spentNow = true;
 
         showToast(`${item.name} desbloqueado!`);
 
@@ -717,6 +844,10 @@ chooseButton.addEventListener("click", () => {
 
     preview = {};
 
+    save();
+
+    updateCoins(spentNow);
+
     renderItems();
 
     renderCharacter();
@@ -734,9 +865,13 @@ categoryButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        categoryButtons.forEach(other => other.classList.remove("active"));
+        categoryButtons.forEach(other => {
+            other.classList.remove("active");
+            other.setAttribute("aria-pressed", "false");
+        });
 
         button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
 
         currentCategory = button.dataset.category;
 
@@ -793,7 +928,7 @@ function renderInventory() {
 
         entry.innerHTML = `
             <div>
-                <strong>${item.name}</strong>
+                <strong>${escapeHtml(item.name)}</strong>
                 <small>${categoryNames[category]}</small>
             </div>
 
@@ -819,6 +954,8 @@ function renderInventory() {
                     selectedItem = null;
                 }
 
+                save();
+
                 renderInventory();
                 renderItems();
                 renderCharacter();
@@ -836,70 +973,101 @@ function renderInventory() {
 
 }
 
-function closeInventoryModal() {
-    inventoryModal.classList.remove("show");
-}
-
 openInventory.addEventListener("click", () => {
 
     renderInventory();
 
-    inventoryModal.classList.add("show");
+    inventoryModal.showModal();
 
 });
 
-closeInventory.addEventListener("click", closeInventoryModal);
+closeInventory.addEventListener("click", () => inventoryModal.close());
 
+// clicar no fundo escuro também fecha
 inventoryModal.addEventListener("click", event => {
 
     if (event.target === inventoryModal) {
-        closeInventoryModal();
-    }
-
-});
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-        closeInventoryModal();
+        inventoryModal.close();
     }
 
 });
 
 
 /* =========================================
-   LINKS DEMONSTRATIVOS
+   TEMA ESCURO (mesma chave das outras páginas)
 ========================================= */
 
-document.getElementById("emptyPanel").addEventListener("click", event => {
+const themeBtn = document.getElementById("themeBtn");
 
-    event.preventDefault();
+function setTheme(dark) {
 
-    alert("Esta função poderá ser conectada à página Meu painel.");
+    if (dark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+        document.documentElement.removeAttribute("data-theme");
+    }
+
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+
+    try {
+        localStorage.setItem("pausae-theme", dark ? "dark" : "light");
+    } catch (error) {}
+
+}
+
+themeBtn.setAttribute(
+    "aria-pressed",
+    document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false"
+);
+
+themeBtn.addEventListener("click", () => {
+    setTheme(document.documentElement.getAttribute("data-theme") !== "dark");
+});
+
+
+/* =========================================
+   MENU NO CELULAR
+========================================= */
+
+const menu = document.getElementById("menu");
+const scrim = document.getElementById("scrim");
+const menuBtn = document.getElementById("menuBtn");
+
+function setMenu(open) {
+
+    menu.classList.toggle("open", open);
+    scrim.classList.toggle("show", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+
+}
+
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+scrim.addEventListener("click", () => setMenu(false));
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        setMenu(false);
+    }
 
 });
 
-document.getElementById("createAccount").addEventListener("click", event => {
+
+/* =========================================
+   LINKS AINDA NÃO LIGADOS
+========================================= */
+
+document.addEventListener("click", event => {
+
+    const link = event.target.closest("[data-soon]");
+
+    if (!link) {
+        return;
+    }
 
     event.preventDefault();
 
-    alert("Aqui você poderá direcionar o usuário para a tela de cadastro.");
-
-});
-
-document.getElementById("exploreChallenges").addEventListener("click", event => {
-
-    event.preventDefault();
-
-    alert("Aqui você poderá direcionar o usuário para a página Desafios.");
-
-});
-
-document.getElementById("learnBanner").addEventListener("click", event => {
-
-    event.preventDefault();
-
-    alert("Aqui você poderá direcionar o usuário para a página Aprenda.");
+    showToast("Disponível na versão completa.");
 
 });
 
@@ -908,8 +1076,21 @@ document.getElementById("learnBanner").addEventListener("click", event => {
    INICIALIZAÇÃO
 ========================================= */
 
+load();
+
+updateCoins(false);
+
 renderItems();
 
 renderCharacter();
 
 updateChooseButton();
+
+// ao voltar para esta página pelo botão "voltar", recalcula as moedas
+window.addEventListener("pageshow", () => {
+
+    updateCoins(false);
+
+    updateChooseButton();
+
+});
