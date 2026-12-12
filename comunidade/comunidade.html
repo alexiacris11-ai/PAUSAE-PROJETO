@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunidade | Pausaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<script>
+  /* Aplica o tema salvo antes de a página aparecer (evita piscar) */
+  try {
+    var t = localStorage.getItem('pausae-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="../logo.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- ===== Biblioteca de ícones (usada com <svg class="i"><use href="#i-nome"/></svg>) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9L17 22l-5-3-5 3 1.5-9.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.500a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v7M14 10V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6 7-3 0-4.5-1.5-6-4l-2-3.500a1.5 1.5 0 0 1 2.5-1.500L8 14"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 11 9 5 20 4c0 11-6 16-13 15zM5 19c3-5 6-8 10-10"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+</svg>
+
+<div class="app-shell">
+
+  <!-- ===== MENU LATERAL ===== -->
+  <aside class="sidebar" id="menu" aria-label="Menu principal">
+
+    <a class="pausae-logo" href="../meu_painel/meuPainel.html" aria-label="Pausaê · Mais vida. Menos tela. Ir para Meu painel">
+      <svg class="pausae-logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="pausaeArc" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="40" y2="0">
+            <stop offset="0" stop-color="#9271d1"/>
+            <stop offset="1" stop-color="#2fb09b"/>
+          </linearGradient>
+        </defs>
+        <path d="M11.1 37.3A20 20 0 1 1 36.9 37.3" fill="none" stroke="url(#pausaeArc)" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="13.5" y="10" width="21" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M20.5 14.6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M21.3 24v8M26.7 24v8" stroke="#9271d1" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="pausae-logo__text">
+        <span class="pausae-logo__name">Pausa<span>ê</span></span>
+        <span class="pausae-logo__tag">MAIS VIDA. MENOS TELA.</span>
+      </span>
+    </a>
+
+    <p class="side-label">SEU ESPAÇO DE<br>EQUILÍBRIO</p>
+
+    <nav class="side-nav side-main">
+      <a href="../meu_painel/meuPainel.html"><svg class="i"><use href="#i-home"/></svg>Meu painel</a>
+      <a href="../novo_registro/novoRegistro.html"><svg class="i"><use href="#i-plus"/></svg>Novo registro</a>
+      <a href="../historico/historico.html"><svg class="i"><use href="#i-cal"/></svg>Histórico</a>
+      <a href="../meuProgresso/meuProgresso.html"><svg class="i"><use href="#i-chart"/></svg>Meu progresso</a>
+      <a href="../desafios/desafios.html"><svg class="i"><use href="#i-trophy"/></svg>Desafios<span class="nav-count">7</span></a>
+      <a href="../recompensas/recompensas.html"><svg class="i"><use href="#i-gift"/></svg>Recompensas</a>
+      <a href="../merPersonagem/meuPersonagem.html"><svg class="i"><use href="#i-user"/></svg>Meu personagem</a>
+      <a href="../aprenda/aprenda.html"><svg class="i"><use href="#i-book"/></svg>Aprenda</a>
+      <a href="./comunidade.html" class="active" aria-current="page"><svg class="i"><use href="#i-users"/></svg>Comunidade</a>
+      <a href="../perfil/perfil.html"><svg class="i"><use href="#i-user"/></svg>Meu perfil</a>
+    </nav>
+
+    <div class="pause-card">
+      <svg class="i"><use href="#i-sprout"/></svg>
+      <strong>Pequenas pausas.<br>Grandes mudanças.</strong>
+      <p>Seu bem-estar começa com um momento para você.</p>
+    </div>
+
+    <nav class="side-nav side-bottom">
+      <a href="../configuracoes/configuracoes.html"><svg class="i"><use href="#i-sliders"/></svg><span>Configurações</span></a>
+      <a href="#" data-soon><svg class="i"><use href="#i-help"/></svg><span>Conheça o Pausaê</span></a>
+    </nav>
+
+    <div class="visitor">
+      <span class="avatar">J</span>
+      <span><strong>Visitante</strong><small>Entre no seu ritmo</small></span>
+      <svg class="i"><use href="#i-arrow"/></svg>
+    </div>
+
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+
+  <!-- ===== ÁREA PRINCIPAL ===== -->
+  <div class="main-area">
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+      <div class="breadcrumb">
+        <button class="icon-button menu-button" id="menuBtn" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+        <strong>Comunidade</strong>
+        <span></span>
+        <p>Um passo de cada vez.</p>
+      </div>
+
+      <div class="top-actions">
+        <button class="theme-button" id="themeBtn" type="button" aria-label="Alternar tema escuro" aria-pressed="false"><svg class="i"><use href="#i-moon"/></svg></button>
+        <span class="demo-pill"><svg class="i"><use href="#i-sparkle"/></svg><span>Modo demonstração</span></span>
+        <button class="icon-button dot" type="button" aria-label="Notificações" data-soon><svg class="i"><use href="#i-bell"/></svg></button>
+        <span class="avatar top-avatar">J</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="intro">
+        <div>
+          <p class="kicker"><svg class="i sm"><use href="#i-sparkle"/></svg>Pausaê Social</p>
+          <h1>Mais perto. No seu ritmo.</h1>
+          <p class="lead">Seu personagem, boas companhias e pequenas conquistas para compartilhar.</p>
+        </div>
+        <button class="btn soft" data-soon><svg class="i"><use href="#i-shield"/></svg>Sua privacidade</button>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Áreas da comunidade">
+        <button role="tab" aria-selected="true" data-view="praca" aria-controls="v-praca"><svg class="i"><use href="#i-leaf"/></svg>Praça virtual</button>
+        <button role="tab" aria-selected="false" data-view="amigos" aria-controls="v-amigos"><svg class="i"><use href="#i-users"/></svg>Meus amigos<span class="badge">1</span></button>
+        <button role="tab" aria-selected="false" data-view="ranking" aria-controls="v-ranking"><svg class="i"><use href="#i-trophy"/></svg>Ranking semanal</button>
+        <button role="tab" aria-selected="false" data-view="desafios" aria-controls="v-desafios"><svg class="i"><use href="#i-heart"/></svg>Desafios cooperativos</button>
+      </div>
+
+      <!-- Praça virtual -->
+      <section class="card plaza" id="praca">
+        <div class="plaza-head">
+          <span class="ico-box"><svg class="i lg"><use href="#i-sprout"/></svg></span>
+          <div><h2>Praça do encontro</h2><p class="muted">Um respiro. Boas companhias.</p></div>
+          <span class="chip outline">Ambiente demonstrativo</span>
+        </div>
+        <div class="stage">
+          <span class="pill">MAIS VIDA, JUNTOS.</span>
+          <div class="platform"></div>
+          <svg class="deco tree l" viewBox="0 0 160 210" aria-hidden="true"><rect x="76" y="90" width="8" height="90" fill="#9a86bd"/><circle cx="62" cy="55" r="42" fill="#82c4ab"/><circle cx="100" cy="42" r="34" fill="#93ceb8"/><path d="M30 180h100l-12 28H42z" fill="#d4c8ea"/></svg>
+          <svg class="deco tree r" viewBox="0 0 140 210" aria-hidden="true"><rect x="66" y="80" width="8" height="100" fill="#9a86bd"/><circle cx="70" cy="48" r="44" fill="#93ceb8"/><path d="M28 180h84l-10 28H38z" fill="#d4c8ea"/></svg>
+          <svg class="deco lamp" viewBox="0 0 50 150" aria-hidden="true"><path d="M25 8l16 12-6 20H15L9 20z" fill="#f6edcf" stroke="#c9b27a" stroke-width="2"/><rect x="23" y="40" width="4" height="100" fill="#b5a0d7"/></svg>
+          <div class="cast">
+            <button class="person" aria-pressed="false" data-name="Você" aria-label="Você, nível 1, sua prévia">
+              <span class="tag me"><i></i>Você</span><span class="figure" data-char="voce"></span><span class="lvl">Nível 1 · sua prévia</span>
+            </button>
+            <button class="person" aria-pressed="false" data-name="Marina" aria-label="Marina, nível 3, exemplo">
+              <span class="tag">Marina</span><span class="figure" data-char="marina"></span><span class="lvl">Nível 3 · exemplo</span>
+            </button>
+            <button class="person" aria-pressed="false" data-name="Rafael" aria-label="Rafael, nível 2, exemplo">
+              <span class="tag">Rafael</span><span class="figure" data-char="rafael"></span><span class="lvl">Nível 2 · exemplo</span>
+            </button>
+          </div>
+        </div>
+        <div class="plaza-foot">
+          <p class="muted hint"><svg class="i"><use href="#i-pointer"/></svg><span id="hint">Toque em um personagem para se aproximar.</span></p>
+          <div class="actions">
+            <button class="btn soft" id="waveBtn"><svg class="i"><use href="#i-hand"/></svg>Acenar</button>
+            <button class="icon-btn outline" id="prevBtn" aria-label="Personagem anterior"><svg class="i"><use href="#i-left"/></svg></button>
+            <button class="icon-btn outline" id="nextBtn" aria-label="Próximo personagem"><svg class="i"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <p class="note card"><svg class="i"><use href="#i-info"/></svg><span><b>Você está em uma prévia social.</b> <span class="muted">Amigos, conquistas e atividades coletivas são exemplos. As interações duram só nesta visita: não enviam convites, não criam conexões reais e não concedem XP ou moedas. Seu personagem e os dados da conta não são alterados.</span></span></p>
+
+      <div class="view" id="v-praca" role="tabpanel">
+      <section class="block-head">
+        <div><h2>Boas companhias, pequenos passos.</h2><p class="muted">2 amigos de exemplo na praça · nenhuma presença on-line está sendo monitorada.</p></div>
+        <a class="link" href="#" data-go="amigos">Encontrar minha turma<svg class="i"><use href="#i-arrow"/></svg></a>
+      </section>
+
+      <div class="duo">
+        <!-- Ranking -->
+        <section class="card panel" id="ranking">
+          <div class="panel-pad">
+            <div class="row-between">
+              <p class="kicker"><svg class="i sm"><use href="#i-trophy"/></svg>Cada passo conta</p>
+              <span class="chip tint">Exemplo</span>
+            </div>
+            <h3>Uma semana de conquistas</h3>
+            <p class="muted">Metas cumpridas primeiro, participação em desafios depois. Nunca por menor tempo de tela.</p>
+          </div>
+          <ol class="rank">
+            <li>
+              <span class="pos gold">1</span><span class="figure mini" data-char="marina"></span>
+              <div class="grow"><div class="row-between"><b>Marina</b><b class="accent">6 metas</b></div><small class="muted">2 desafios · participante fictício</small><div class="bar" style="--v:85%"><i></i></div></div>
+            </li>
+            <li>
+              <span class="pos">2</span><span class="figure mini" data-char="rafael"></span>
+              <div class="grow"><div class="row-between"><b>Rafael</b><b class="accent">4 metas</b></div><small class="muted">1 desafio · participante fictício</small><div class="bar" style="--v:57%"><i></i></div></div>
+            </li>
+          </ol>
+          <p class="rk-notice"><svg class="i"><use href="#i-shield"/></svg><span>Você está fora do ranking. <a href="#" class="ul" data-soon>Gerenciar participação</a></span></p>
+          <a class="foot-link" href="#" data-go="ranking">Ver ranking completo<svg class="i"><use href="#i-arrow"/></svg></a>
+        </section>
+
+        <!-- Desafio -->
+        <section class="card panel" id="desafio">
+          <div class="panel-pad head-green">
+            <div class="row-between">
+              <p class="kicker green"><svg class="i sm"><use href="#i-heart"/></svg>Desafio cooperativo</p>
+              <span class="chip outline green">Exemplo</span>
+            </div>
+            <h3>7 dias de equilíbrio</h3>
+            <p class="muted">Vamos completar 20 metas juntos? Cada pequeno passo deixa nossa praça mais viva.</p>
+          </div>
+          <div class="panel-pad">
+            <div class="row-between goal"><p><strong id="goalNum">10</strong><span class="muted"> / 20 metas juntos</span></p><b class="green" id="goalPct">50%</b></div>
+            <div class="bar thick" style="--v:50%"><i></i></div>
+            <p class="meta muted"><span><svg class="i sm"><use href="#i-users"/></svg><span class="parts">2 participantes fictícios</span></span><span><svg class="i sm"><use href="#i-clock"/></svg>7 dias após entrar · exemplo</span></p>
+            <p class="seal"><svg class="i"><use href="#i-gift"/></svg><span><b>Selo “Juntos pelo equilíbrio”</b><small class="muted">Recompensa coletiva ilustrativa, sem XP ou moedas reais.</small></span></p>
+            <details class="more">
+              <summary>Progresso dos participantes<svg class="i"><use href="#i-chev"/></svg></summary>
+              <ul>
+                <li><div class="row-between"><span>Marina · exemplo</span><b>6 metas</b></div><div class="bar" style="--v:60%"><i></i></div></li>
+                <li><div class="row-between"><span>Rafael · exemplo</span><b>4 metas</b></div><div class="bar" style="--v:40%"><i></i></div></li>
+              </ul>
+            </details>
+            <button class="btn solid join" aria-pressed="false"><svg class="i"><use href="#i-plus"/></svg><span>Participar da prévia</span></button>
+            <p class="muted small">Participar não envia convites nem comprova atividades.</p>
+          </div>
+          <a class="foot-link" href="#" data-go="desafios">Explorar desafios<svg class="i"><use href="#i-arrow"/></svg></a>
+        </section>
+      </div>
+    </div>
+
+      <div class="view" id="v-amigos" role="tabpanel" hidden>
+        <section class="card add">
+          <div class="add-head"><span class="ico-box"><svg class="i lg"><use href="#i-users"/></svg></span><div><h2>Sempre cabe mais uma boa companhia.</h2><p class="muted">Convide pelo nome ou código, na demonstração.</p></div></div>
+          <form id="addForm" novalidate>
+            <label for="friendCode">Nome de usuário ou código de amizade</label>
+            <div class="field"><input id="friendCode" autocomplete="off" placeholder="Ex.: marina ou PAUSA-1234"><button class="btn solid" type="submit"><svg class="i"><use href="#i-plus"/></svg>Adicionar amigo</button></div>
+          </form>
+        </section>
+        <section class="card list-card"><div class="list-head"><h2>Meus amigos</h2><span class="cnt">2</span></div><div class="friends" data-list="friends"></div></section>
+        <section class="card list-card"><div class="list-head"><h2>Solicitações recebidas</h2><span class="cnt">1</span></div><div class="friends" data-list="received"></div></section>
+        <section class="card list-card"><div class="list-head"><h2>Solicitações enviadas</h2><span class="cnt">1</span></div><div class="friends" data-list="sent"></div></section>
+      </div>
+
+      <div class="view" id="v-ranking" role="tabpanel" hidden></div>
+
+      <div class="view" id="v-desafios" role="tabpanel" hidden>
+        <section class="block-head"><div><h2>Juntos, a gente vai mais leve.</h2><p class="muted">Desafios cooperativos · conquistas de exemplo, não competição por horas de tela.</p></div><button class="btn soft" data-soon><svg class="i"><use href="#i-plus"/></svg>Criar desafio</button></section>
+        <div class="duo" id="challengeList"></div>
+      </div>
+
+      <p class="closing"><svg class="i"><use href="#i-leaf"/></svg>Uma praça para celebrar a presença, não a comparação. Seu descanso vem antes de qualquer posição.</p>
+
+      <footer class="footer">
+        <span>Feito para você se reconectar com a vida. <svg class="i"><use href="#i-heart"/></svg></span>
+        <div>
+          <a href="#" data-soon>Privacidade</a>
+          <a href="#" data-soon>Termos de uso</a>
+          <span>© 2026 Pausaê</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./comunidade.js"></script>
+</body>
+</html>

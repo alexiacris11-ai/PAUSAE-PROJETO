@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar | Pausaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<script>
+  /* Aplica o tema salvo antes de a página aparecer (evita piscar) */
+  try {
+    var t = localStorage.getItem('pausae-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="../logo.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 4-13 15-14 0 10-5 14-12 14M5 19c2-5 5-8 9-10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="pausae-logo" href="#" data-soon aria-label="Pausaê · Mais vida. Menos tela.">
+    <svg class="pausae-logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="pausaeArc" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="40" y2="0">
+          <stop offset="0" stop-color="#9271d1"/>
+          <stop offset="1" stop-color="#2fb09b"/>
+        </linearGradient>
+      </defs>
+      <path d="M11.1 37.3A20 20 0 1 1 36.9 37.3" fill="none" stroke="url(#pausaeArc)" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="13.5" y="10" width="21" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M20.5 14.6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M21.3 24v8M26.7 24v8" stroke="#9271d1" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <span class="pausae-logo__text">
+      <span class="pausae-logo__name">Pausa<span>ê</span></span>
+      <span class="pausae-logo__tag">MAIS VIDA. MENOS TELA.</span>
+    </span>
+  </a>
+
+  <div class="top-right">
+    <a class="know" href="#" data-soon>Conheça o Pausaê <svg class="i"><use href="#i-external"/></svg></a>
+    <button class="theme-button" id="themeBtn" type="button" aria-label="Alternar tema escuro" aria-pressed="false"><svg class="i"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<main class="stage">
+
+  <section class="hero">
+    <p class="eyebrow"><svg class="i"><use href="#i-leaf"/></svg>MAIS VIDA. MENOS TELA.</p>
+    <h1>Seu próximo recomeço pode ser uma <span>pausa.</span></h1>
+    <p>Uma relação mais leve com a tecnologia começa com um pequeno passo. E você não precisa dar esse passo sozinho.</p>
+    <img class="photo" src="./img/login-foto.jpg.webp" alt="" width="1200" height="799">
+  </section>
+
+  <section class="panel" aria-labelledby="loginTitle">
+    <div class="panel-icon" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></div>
+    <h2 id="loginTitle">Que bom te ver de novo.</h2>
+    <p class="sub">Entre para continuar cuidando do seu tempo.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" inputmode="email" aria-describedby="eEmail">
+        <p class="err" id="eEmail" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="Sua senha" autocomplete="current-password" aria-describedby="eSenha">
+        <p class="err" id="eSenha" role="alert"></p>
+      </div>
+
+      <div class="row">
+        <label class="check"><input type="checkbox" id="manter">Manter conectado</label>
+        <button class="forgot" id="forgot" type="button">Esqueci minha senha</button>
+      </div>
+
+      <button class="submit" type="submit">Entrar na minha conta <svg class="i"><use href="#i-arrow"/></svg></button>
+    </form>
+
+    <p class="signup">Ainda não tem uma conta? <a href="../cadastro/cadastro.html">Comece agora</a></p>
+    <div class="demo"><a href="../meu_painel/meuPainel.html">Explorar o painel demonstrativo sem cadastro →</a></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./login.js"></script>
+</body>
+</html>
